@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Transform · Flash2026 Docs</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css">
+</head><body>
+<div class="layout">
+<aside class="sidebar"><a href="index.html" class="brand">Flash2026</a><div class="brand-sub">Documentation</div><nav><h4>Getting Started</h4><ul><li><a href="welcome.html">What is Flash2026?</a></li><li><a href="workspace.html">Workspace tour</a></li><li><a href="first-animation.html">Your first animation</a></li><li><a href="symbols-timeline.html">Symbols & the timeline</a></li><li><a href="publishing.html">Publishing & export</a></li></ul><h4>UI Guide</h4><ul><li><a href="stage.html">Stage & canvas</a></li><li><a href="tools-overview.html">Tools rail</a></li><li><a href="tool-select.html">Select tool</a></li><li><a href="tool-transform.html" class="current">Free Transform</a></li><li><a href="tool-shapes.html">Rect & Ellipse</a></li><li><a href="tool-pen.html">Pen tool</a></li><li><a href="tool-pencil.html">Pencil tool</a></li><li><a href="tool-text.html">Text tool</a></li><li><a href="tool-eyedropper.html">Eyedropper</a></li><li><a href="inspector-overview.html">Inspector overview</a></li><li><a href="inspector-transform.html">Transform properties</a></li><li><a href="inspector-anchors.html">Anchors (responsive)</a></li><li><a href="inspector-effects.html">Effects & gradients</a></li><li><a href="inspector-text.html">Text properties</a></li><li><a href="library.html">Library panel</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="grid-snap-onion.html">Grid, snap, onion</a></li></ul><h4>Scripting</h4><ul><li><a href="scripting-overview.html">Overview</a></li><li><a href="js-variables.html">JS primer — vars & types</a></li><li><a href="js-loops.html">Loops & conditionals</a></li><li><a href="js-functions.html">Functions & closures</a></li><li><a href="frame-scripts.html">Frame scripts</a></li><li><a href="this-and-root.html">_this & _root</a></li><li><a href="events.html">Events & listeners</a></li><li><a href="animation-loops.html">Animation loops</a></li><li><a href="patterns.html">Common patterns</a></li><li><a href="performance.html">Performance</a></li></ul><h4>API Reference</h4><ul><li><a href="api-movieclip-timeline.html">MovieClip · timeline</a></li><li><a href="api-movieclip-intro.html">MovieClip · introspect</a></li><li><a href="api-movieclip-events.html">MovieClip · events</a></li><li><a href="api-movieclip-scope.html">MovieClip · scope</a></li><li><a href="api-movieclip-create.html">MovieClip · create*</a></li><li><a href="api-movieclip-cache.html">MovieClip · cacheAsBitmap</a></li><li><a href="api-display-transform.html">DisplayObject · transform</a></li><li><a href="api-display-text.html">DisplayObject · text props</a></li><li><a href="api-display-duplicate.html">DisplayObject · duplicate</a></li><li><a href="api-display-events.html">DisplayObject · events</a></li><li><a href="api-audio.html">audio</a></li><li><a href="api-video.html">video</a></li><li><a href="api-timers.html">Timers</a></li><li><a href="api-loadfont.html">loadFont</a></li><li><a href="api-responsive.html">Responsive export</a></li></ul><h4>Reference</h4><ul><li><a href="shortcuts.html">Keyboard shortcuts</a></li><li><a href="snippets.html">Snippet generators</a></li><li><a href="file-format.html">File format (.nj)</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></nav></aside>
+<main class="content">
+<p class="breadcrumb"><a href="index.html">Docs</a> · UI Guide</p>
+<h1>Free Transform</h1>
+<p class="lede">Free Transform with mid-edge skew handles.</p>
+
+<p>Shortcut: <kbd>T</kbd>. Free Transform is Select-plus-skew. Everything Select does it also does; additionally, each side of the selection overlay sprouts a circular mid-edge handle.</p>
+
+<h2>Skewing</h2>
+<ul>
+  <li>Drag the <strong>top</strong> or <strong>bottom</strong> edge sideways to skew horizontally (<code>skewX</code>).</li>
+  <li>Drag the <strong>left</strong> or <strong>right</strong> edge vertically to skew vertically (<code>skewY</code>).</li>
+  <li>Drag parallel to the edge only — perpendicular drag is ignored.</li>
+  <li>Skews are additive: each drag adjusts on top of the node's existing skew.</li>
+</ul>
+<p>The anchor edge (the one you're <em>not</em> dragging) stays put visually; the dragged edge shifts with the cursor. Classic Flash behaviour.</p>
+
+<h2>What Free Transform doesn't do yet</h2>
+<p>A rotation drag affordance is planned but not shipped — for now use the <em>Rotation</em> row in the Inspector (or hold <kbd>⌘</kbd> while dragging a corner scale handle, once that gesture ships). Everything else — scale, skew, translate — already lives on the overlay.</p>
+
+<div class="tip"><strong>Precision:</strong> every transform has a numeric input in the Inspector. Drag gestures are for feel; the Inspector is for exact values. Skew is stored in <em>radians</em> internally but displayed in degrees.</div>
+
+<footer class="page-nav"><a href="tool-select.html" class="prev"><span class="dir">← Previous</span><span class="title">Select tool</span></a><a href="tool-shapes.html" class="next"><span class="dir">Next →</span><span class="title">Rect & Ellipse</span></a></footer>
+</main></div></body></html>

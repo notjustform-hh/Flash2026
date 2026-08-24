@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select tool · Flash2026 Docs</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css">
+</head><body>
+<div class="layout">
+<aside class="sidebar"><a href="index.html" class="brand">Flash2026</a><div class="brand-sub">Documentation</div><nav><h4>Getting Started</h4><ul><li><a href="welcome.html">What is Flash2026?</a></li><li><a href="workspace.html">Workspace tour</a></li><li><a href="first-animation.html">Your first animation</a></li><li><a href="symbols-timeline.html">Symbols & the timeline</a></li><li><a href="publishing.html">Publishing & export</a></li></ul><h4>UI Guide</h4><ul><li><a href="stage.html">Stage & canvas</a></li><li><a href="tools-overview.html">Tools rail</a></li><li><a href="tool-select.html" class="current">Select tool</a></li><li><a href="tool-transform.html">Free Transform</a></li><li><a href="tool-shapes.html">Rect & Ellipse</a></li><li><a href="tool-pen.html">Pen tool</a></li><li><a href="tool-pencil.html">Pencil tool</a></li><li><a href="tool-text.html">Text tool</a></li><li><a href="tool-eyedropper.html">Eyedropper</a></li><li><a href="inspector-overview.html">Inspector overview</a></li><li><a href="inspector-transform.html">Transform properties</a></li><li><a href="inspector-anchors.html">Anchors (responsive)</a></li><li><a href="inspector-effects.html">Effects & gradients</a></li><li><a href="inspector-text.html">Text properties</a></li><li><a href="library.html">Library panel</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="grid-snap-onion.html">Grid, snap, onion</a></li></ul><h4>Scripting</h4><ul><li><a href="scripting-overview.html">Overview</a></li><li><a href="js-variables.html">JS primer — vars & types</a></li><li><a href="js-loops.html">Loops & conditionals</a></li><li><a href="js-functions.html">Functions & closures</a></li><li><a href="frame-scripts.html">Frame scripts</a></li><li><a href="this-and-root.html">_this & _root</a></li><li><a href="events.html">Events & listeners</a></li><li><a href="animation-loops.html">Animation loops</a></li><li><a href="patterns.html">Common patterns</a></li><li><a href="performance.html">Performance</a></li></ul><h4>API Reference</h4><ul><li><a href="api-movieclip-timeline.html">MovieClip · timeline</a></li><li><a href="api-movieclip-intro.html">MovieClip · introspect</a></li><li><a href="api-movieclip-events.html">MovieClip · events</a></li><li><a href="api-movieclip-scope.html">MovieClip · scope</a></li><li><a href="api-movieclip-create.html">MovieClip · create*</a></li><li><a href="api-movieclip-cache.html">MovieClip · cacheAsBitmap</a></li><li><a href="api-display-transform.html">DisplayObject · transform</a></li><li><a href="api-display-text.html">DisplayObject · text props</a></li><li><a href="api-display-duplicate.html">DisplayObject · duplicate</a></li><li><a href="api-display-events.html">DisplayObject · events</a></li><li><a href="api-audio.html">audio</a></li><li><a href="api-video.html">video</a></li><li><a href="api-timers.html">Timers</a></li><li><a href="api-loadfont.html">loadFont</a></li><li><a href="api-responsive.html">Responsive export</a></li></ul><h4>Reference</h4><ul><li><a href="shortcuts.html">Keyboard shortcuts</a></li><li><a href="snippets.html">Snippet generators</a></li><li><a href="file-format.html">File format (.nj)</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></nav></aside>
+<main class="content">
+<p class="breadcrumb"><a href="index.html">Docs</a> · UI Guide</p>
+<h1>Select tool</h1>
+<p class="lede">Hit-test, drag, duplicate, box-select, multi-select.</p>
+
+<p>The workhorse tool. Shortcut: <kbd>V</kbd>. Most other tools fall back to Select when you release their shortcut key — Flash2026 doesn't punish you for staying in drawing mode.</p>
+
+<h2>Clicking</h2>
+<ul>
+  <li><strong>Click a shape</strong> → selects it, clears previous selection.</li>
+  <li><strong>Shift-click a shape</strong> → toggles it in the selection set. Empty shift-clicks don't clear the current selection.</li>
+  <li><strong>Click empty stage</strong> → clears selection.</li>
+  <li><strong>Drag empty stage</strong> → box-select marquee. Everything whose AABB intersects the box gets selected. Hold <kbd>⇧</kbd> to add to current selection instead of replacing.</li>
+</ul>
+
+<h2>Dragging a selection</h2>
+<p>Click-and-drag a selected node to move it. Multiple selected? They move together. Hold:</p>
+<ul>
+  <li><kbd>⇧</kbd> — disables snap temporarily (for pixel-precise placement).</li>
+  <li><kbd>⌥</kbd> — duplicates the selection in place, then drags the copies.</li>
+</ul>
+
+<h2>Scale handles</h2>
+<p>The four corner squares on the selection overlay scale the node from the opposite corner. Drag any corner to resize. Hold <kbd>⇧</kbd> to preserve aspect ratio.</p>
+
+<h2>Selected during playback</h2>
+<p>The selection overlay stays on while a shape is selected even during playback — there's no modal "edit vs play" state like in classic Flash. Clicking empty stage while playing clears the selection (the only interaction the editor intercepts; all other clicks fall through to Pixi's event system so your scripts' <code>click</code> listeners still fire).</p>
+
+<footer class="page-nav"><a href="tools-overview.html" class="prev"><span class="dir">← Previous</span><span class="title">Tools rail</span></a><a href="tool-transform.html" class="next"><span class="dir">Next →</span><span class="title">Free Transform</span></a></footer>
+</main></div></body></html>

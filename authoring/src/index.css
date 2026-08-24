@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+/* ─── Theme ──────────────────────────────────────────────────── */
+/*
+ * Palette synced from Figma (file PEO6LJaNpMMXs3EZqFVGYV, node 613:2).
+ * Accent history: warm khaki (#D4D2A2) → mint (#a2d4ce, 2026-04-18)
+ *   → vivid blue (#2E9BFA, 2026-04-20). Update both (tokens + any
+ *   hardcoded defaults in runtime / proxies / store) if it changes
+ *   again.
+ *
+ * Dark is the source of truth; light is a symmetric inversion tuned to
+ * keep the accent legible on both. Root variables are set via the
+ * `data-theme` attribute on <html> (see App.tsx). Typography stays the
+ * same across themes — only colors switch.
+ */
+:root {
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+html[data-theme="dark"] {
+  /* Overhaul 2026-04-20: the workspace is one unified surface
+     (--bg) with floating panels (--bg-float) that separate from
+     the backdrop via shadow + subtle border. Timeline, TopBar
+     and ToolsRail sit on --bg; Library/Inspector aside and
+     zoom-pill sit on --bg-float. */
+  --bg:           #141416;
+  --bg-float:     #1c1d20;
+  --bg-panel:     #161616;
+  --bg-panel-alt: #1a1a1a;
+  --bg-stage:     #111111;
+  --bg-input:     #0e0e0e;
+  --bg-hover:     #242428;
+
+  --border:       #2a2b2e;
+  --border-hi:    #3a3a3a;
+
+  /* Soft elevation for floating panels. Two-layer: inner 1px
+     hairline for definition + outer drop for lift. */
+  --shadow-float: 0 0 0 1px rgba(0,0,0,0.4), 0 4px 16px rgba(0,0,0,0.35);
+
+  --text:         #e4e7ea;
+  --text-mid:     #979b9d;
+  --text-lo:      #6c6e70;
+
+  --accent:       #2E9BFA;
+  --accent-dk:    #1a6fbf;
+  --accent-muted: rgba(46, 155, 250, 0.12);
+  --accent-hover: #4fa9fa;
+
+  --error:        #ff5f58;
+  --warn:         #ffbd3b;
+  --success:      #2ac74c;
+
+  --scrollbar:    #333333;
+}
+
+html[data-theme="light"] {
+  /* Light: warm off-white base with pure-white floating panels so
+     the sidebar / aside cleanly separate via shadow. The stage is
+     also white, so it visually "connects" to its sibling panels. */
+  --bg:           #eceef2;
+  --bg-float:     #ffffff;
+  --bg-panel:     #f2f2f2;
+  --bg-panel-alt: #ededed;
+  --bg-stage:     #ffffff;
+  --bg-input:     #f6f7f9;
+  --bg-hover:     #e3e5e9;
+
+  --border:       #d8dade;
+  --border-hi:    #bcbcbc;
+
+  --shadow-float: 0 0 0 1px rgba(0,0,0,0.04), 0 6px 20px rgba(17,24,39,0.06);
+
+  --text:         #161616;
+  --text-mid:     #565656;
+  --text-lo:      #8a8a8a;
+
+  /* Deepened blue so the accent pill stays legible on a light panel
+     (#2E9BFA on white goes a little washed-out). */
+  --accent:       #1b86e0;
+  /* Light theme uses a subtle tint everywhere the dark theme would
+     use `--accent-dk` (tween bars, etc.) — matches the selected-tool
+     look in the toolbar rather than the saturated deep blue. */
+  --accent-dk:    rgba(27, 134, 224, 0.22);
+  --accent-muted: rgba(27, 134, 224, 0.14);
+  --accent-hover: #0770cc;
+
+  --error:        #d0362f;
+  --warn:         #c47c00;
+  --success:      #1d8a36;
+
+  --scrollbar:    #c4c4c4;
+}
+
+/* Publish (primary) pill in light mode: mirror the selected-tool look
+   — subtle tinted fill, accent border, accent text — instead of the
+   saturated accent fill used in dark mode. */
+html[data-theme="light"] .pill.primary {
+  background: var(--accent-muted);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+html[data-theme="light"] .pill.primary:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* Fallback before App.tsx stamps data-theme (first paint).
+   Picks dark unless the OS says otherwise. */
+html:not([data-theme]) {
+  --bg:           #141416;
+  --bg-float:     #1c1d20;
+  --bg-panel:     #161616;
+  --bg-panel-alt: #1a1a1a;
+  --bg-stage:     #111111;
+  --bg-input:     #0e0e0e;
+  --bg-hover:     #242428;
+  --border:       #2a2b2e;
+  --border-hi:    #3a3a3a;
+  --shadow-float: 0 0 0 1px rgba(0,0,0,0.4), 0 4px 16px rgba(0,0,0,0.35);
+  --text:         #e4e7ea;
+  --text-mid:     #979b9d;
+  --text-lo:      #6c6e70;
+  --accent:       #2E9BFA;
+  --accent-dk:    #1a6fbf;
+  --accent-muted: rgba(46, 155, 250, 0.12);
+  --accent-hover: #4fa9fa;
+  --error:        #ff5f58;
+  --warn:         #ffbd3b;
+  --success:      #2ac74c;
+  --scrollbar:    #333333;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: var(--sans);
+  font-feature-settings: 'cv11', 'ss01', 'cv02';
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+/* Text selection must work inside editable surfaces — otherwise
+   copy/paste breaks in Monaco and the Inspector's text fields.
+   The cascaded user-select:none above blocks selection everywhere
+   unless explicitly re-enabled. */
+.monaco-editor, .monaco-editor *,
+input, textarea, [contenteditable="true"] {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--text-lo); }
+
+.drag-region { -webkit-app-region: drag; }
+.no-drag     { -webkit-app-region: no-drag; }
+
+.mono { font-family: var(--mono); }
+.caps { letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Pill button base */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  background: var(--bg-panel-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+.pill:hover { background: var(--bg-hover); border-color: var(--border-hi); }
+.pill.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+.pill.primary:hover { background: var(--accent-hover); }
+.pill.icon-only { width: 32px; padding: 0; }
+
+/* Tool rail button */
+.tool-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-mid);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.tool-btn:hover { background: var(--bg-hover); color: var(--text); }
+.tool-btn.active {
+  background: var(--accent-muted);
+  border-color: var(--accent);
+  color: var(--accent);
+}

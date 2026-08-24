@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage & canvas · Flash2026 Docs</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css">
+</head><body>
+<div class="layout">
+<aside class="sidebar"><a href="index.html" class="brand">Flash2026</a><div class="brand-sub">Documentation</div><nav><h4>Getting Started</h4><ul><li><a href="welcome.html">What is Flash2026?</a></li><li><a href="workspace.html">Workspace tour</a></li><li><a href="first-animation.html">Your first animation</a></li><li><a href="symbols-timeline.html">Symbols & the timeline</a></li><li><a href="publishing.html">Publishing & export</a></li></ul><h4>UI Guide</h4><ul><li><a href="stage.html" class="current">Stage & canvas</a></li><li><a href="tools-overview.html">Tools rail</a></li><li><a href="tool-select.html">Select tool</a></li><li><a href="tool-transform.html">Free Transform</a></li><li><a href="tool-shapes.html">Rect & Ellipse</a></li><li><a href="tool-pen.html">Pen tool</a></li><li><a href="tool-pencil.html">Pencil tool</a></li><li><a href="tool-text.html">Text tool</a></li><li><a href="tool-eyedropper.html">Eyedropper</a></li><li><a href="inspector-overview.html">Inspector overview</a></li><li><a href="inspector-transform.html">Transform properties</a></li><li><a href="inspector-anchors.html">Anchors (responsive)</a></li><li><a href="inspector-effects.html">Effects & gradients</a></li><li><a href="inspector-text.html">Text properties</a></li><li><a href="library.html">Library panel</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="grid-snap-onion.html">Grid, snap, onion</a></li></ul><h4>Scripting</h4><ul><li><a href="scripting-overview.html">Overview</a></li><li><a href="js-variables.html">JS primer — vars & types</a></li><li><a href="js-loops.html">Loops & conditionals</a></li><li><a href="js-functions.html">Functions & closures</a></li><li><a href="frame-scripts.html">Frame scripts</a></li><li><a href="this-and-root.html">_this & _root</a></li><li><a href="events.html">Events & listeners</a></li><li><a href="animation-loops.html">Animation loops</a></li><li><a href="patterns.html">Common patterns</a></li><li><a href="performance.html">Performance</a></li></ul><h4>API Reference</h4><ul><li><a href="api-movieclip-timeline.html">MovieClip · timeline</a></li><li><a href="api-movieclip-intro.html">MovieClip · introspect</a></li><li><a href="api-movieclip-events.html">MovieClip · events</a></li><li><a href="api-movieclip-scope.html">MovieClip · scope</a></li><li><a href="api-movieclip-create.html">MovieClip · create*</a></li><li><a href="api-movieclip-cache.html">MovieClip · cacheAsBitmap</a></li><li><a href="api-display-transform.html">DisplayObject · transform</a></li><li><a href="api-display-text.html">DisplayObject · text props</a></li><li><a href="api-display-duplicate.html">DisplayObject · duplicate</a></li><li><a href="api-display-events.html">DisplayObject · events</a></li><li><a href="api-audio.html">audio</a></li><li><a href="api-video.html">video</a></li><li><a href="api-timers.html">Timers</a></li><li><a href="api-loadfont.html">loadFont</a></li><li><a href="api-responsive.html">Responsive export</a></li></ul><h4>Reference</h4><ul><li><a href="shortcuts.html">Keyboard shortcuts</a></li><li><a href="snippets.html">Snippet generators</a></li><li><a href="file-format.html">File format (.nj)</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></nav></aside>
+<main class="content">
+<p class="breadcrumb"><a href="index.html">Docs</a> · UI Guide</p>
+<h1>Stage & canvas</h1>
+<p class="lede">The canvas. Draw here, select here, drop files here.</p>
+
+<p>The stage is the main canvas — everything you draw, select, or preview lives inside it. It has the stage background colour (white by default) and sits over the workspace's floating surface with a soft drop shadow so it reads as a discrete surface.</p>
+
+<h2>Interaction modes</h2>
+<p>What the stage does when you click depends on the active tool:</p>
+<table>
+<thead><tr><th>Tool</th><th>Click does</th></tr></thead>
+<tbody>
+<tr><td>Select</td><td>Hit-test a node and select it. Drag empty space for a box-select marquee.</td></tr>
+<tr><td>Transform</td><td>Same as Select, plus mid-edge skew handles on the selection overlay.</td></tr>
+<tr><td>Rect / Ellipse</td><td>Drag to create.</td></tr>
+<tr><td>Pen</td><td>Click to place points. Double-click to finish.</td></tr>
+<tr><td>Pencil</td><td>Free-drag to draw a polyline.</td></tr>
+<tr><td>Text</td><td>Click to place a text node; type immediately.</td></tr>
+<tr><td>Eyedropper</td><td>Click to sample a fill/stroke colour from a shape.</td></tr>
+</tbody>
+</table>
+
+<h2>Zoom &amp; fit</h2>
+<p>The pill in the bottom-right corner shows the current zoom. Click to toggle <em>fit-to-window</em>. For precise zoom use <kbd>⌘</kbd><kbd>+</kbd> / <kbd>⌘</kbd><kbd>−</kbd>, or <kbd>⌘</kbd><kbd>0</kbd> to reset. Scroll-wheel with <kbd>⌘</kbd> held also zooms.</p>
+
+<h2>Drop targets</h2>
+<p>Drag a file onto the stage:</p>
+<ul>
+  <li>PNG / JPG / WEBP / GIF → bitmap node at drop point.</li>
+  <li>SVG → parsed into vector shapes (paths + fills + gradients in <code>&lt;defs&gt;</code>).</li>
+  <li>MP4 / WEBM → video node, auto-play, looped, muted.</li>
+  <li>MP3 / WAV / OGG → asset added to the Library; use <code>audio.play(assetId)</code> from a script to trigger.</li>
+  <li>A symbol dragged from the Library panel → places an instance at the cursor.</li>
+</ul>
+
+<h2>During playback</h2>
+<p>The selection overlay stays on while a shape is selected. Clicking empty stage clears the selection; clicking an interactive node both selects it and fires any script <code>click</code> listener registered on it.</p>
+
+<footer class="page-nav"><a href="publishing.html" class="prev"><span class="dir">← Previous</span><span class="title">Publishing & export</span></a><a href="tools-overview.html" class="next"><span class="dir">Next →</span><span class="title">Tools rail</span></a></footer>
+</main></div></body></html>

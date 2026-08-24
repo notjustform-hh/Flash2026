@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transform properties · Flash2026 Docs</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css">
+</head><body>
+<div class="layout">
+<aside class="sidebar"><a href="index.html" class="brand">Flash2026</a><div class="brand-sub">Documentation</div><nav><h4>Getting Started</h4><ul><li><a href="welcome.html">What is Flash2026?</a></li><li><a href="workspace.html">Workspace tour</a></li><li><a href="first-animation.html">Your first animation</a></li><li><a href="symbols-timeline.html">Symbols & the timeline</a></li><li><a href="publishing.html">Publishing & export</a></li></ul><h4>UI Guide</h4><ul><li><a href="stage.html">Stage & canvas</a></li><li><a href="tools-overview.html">Tools rail</a></li><li><a href="tool-select.html">Select tool</a></li><li><a href="tool-transform.html">Free Transform</a></li><li><a href="tool-shapes.html">Rect & Ellipse</a></li><li><a href="tool-pen.html">Pen tool</a></li><li><a href="tool-pencil.html">Pencil tool</a></li><li><a href="tool-text.html">Text tool</a></li><li><a href="tool-eyedropper.html">Eyedropper</a></li><li><a href="inspector-overview.html">Inspector overview</a></li><li><a href="inspector-transform.html" class="current">Transform properties</a></li><li><a href="inspector-anchors.html">Anchors (responsive)</a></li><li><a href="inspector-effects.html">Effects & gradients</a></li><li><a href="inspector-text.html">Text properties</a></li><li><a href="library.html">Library panel</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="grid-snap-onion.html">Grid, snap, onion</a></li></ul><h4>Scripting</h4><ul><li><a href="scripting-overview.html">Overview</a></li><li><a href="js-variables.html">JS primer — vars & types</a></li><li><a href="js-loops.html">Loops & conditionals</a></li><li><a href="js-functions.html">Functions & closures</a></li><li><a href="frame-scripts.html">Frame scripts</a></li><li><a href="this-and-root.html">_this & _root</a></li><li><a href="events.html">Events & listeners</a></li><li><a href="animation-loops.html">Animation loops</a></li><li><a href="patterns.html">Common patterns</a></li><li><a href="performance.html">Performance</a></li></ul><h4>API Reference</h4><ul><li><a href="api-movieclip-timeline.html">MovieClip · timeline</a></li><li><a href="api-movieclip-intro.html">MovieClip · introspect</a></li><li><a href="api-movieclip-events.html">MovieClip · events</a></li><li><a href="api-movieclip-scope.html">MovieClip · scope</a></li><li><a href="api-movieclip-create.html">MovieClip · create*</a></li><li><a href="api-movieclip-cache.html">MovieClip · cacheAsBitmap</a></li><li><a href="api-display-transform.html">DisplayObject · transform</a></li><li><a href="api-display-text.html">DisplayObject · text props</a></li><li><a href="api-display-duplicate.html">DisplayObject · duplicate</a></li><li><a href="api-display-events.html">DisplayObject · events</a></li><li><a href="api-audio.html">audio</a></li><li><a href="api-video.html">video</a></li><li><a href="api-timers.html">Timers</a></li><li><a href="api-loadfont.html">loadFont</a></li><li><a href="api-responsive.html">Responsive export</a></li></ul><h4>Reference</h4><ul><li><a href="shortcuts.html">Keyboard shortcuts</a></li><li><a href="snippets.html">Snippet generators</a></li><li><a href="file-format.html">File format (.nj)</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></nav></aside>
+<main class="content">
+<p class="breadcrumb"><a href="index.html">Docs</a> · UI Guide</p>
+<h1>Transform properties</h1>
+<p class="lede">Position, size, rotation, skew, anchor — the transform block every node carries.</p>
+
+<p>Every shape, text, bitmap, and instance has the same transform surface. Position (x, y) + scale (sx, sy) + rotation + skew + alpha + visibility.</p>
+
+<h2>Position &amp; size</h2>
+<p><strong>X</strong> and <strong>Y</strong> are stage-space coordinates — the top-left of the node's bounding box at the document's authored stage size. Changing the stage dimensions moves anchored nodes (see <a href="inspector-anchors.html">Anchors</a>); unanchored nodes stay put.</p>
+<p><strong>W</strong> and <strong>H</strong> derive from <code>bounds × scale</code>. Setting a new W / H changes the scale factor — the node's bounds themselves are immutable (they were set at creation time). Flip horizontally / vertically via the small buttons next to Rotation — they negate scaleX / scaleY.</p>
+
+<h2>Rotation</h2>
+<p>Degrees in the UI. Pivots around the bounding box centre (not the top-left) so rotation feels natural. Negative values rotate counter-clockwise. For programmatic rotation, write radians directly: <code>_this.exposed.box.rotation = Math.PI / 4</code>.</p>
+
+<h2>Skew</h2>
+<p>Horizontal (<strong>sx</strong>) and vertical (<strong>sy</strong>) in degrees. Free Transform's mid-edge handles drive these visually; the Inspector takes numeric input.</p>
+
+<h2>Anchor</h2>
+<p>A 3×3 grid — tap a cell to pin the node to an edge or centre. See <a href="inspector-anchors.html">Anchors</a> for the full story.</p>
+
+<h2>Appearance</h2>
+<ul>
+  <li><strong>Opacity</strong> — displayed as 0-100, stored as 0-1 in <code>alpha</code>.</li>
+  <li><strong>Visibility</strong> — eye icon. Invisible nodes skip rendering but still occupy hit-test volume (scripts can toggle visibility but not hit-area).</li>
+</ul>
+
+<footer class="page-nav"><a href="inspector-overview.html" class="prev"><span class="dir">← Previous</span><span class="title">Inspector overview</span></a><a href="inspector-anchors.html" class="next"><span class="dir">Next →</span><span class="title">Anchors (responsive)</span></a></footer>
+</main></div></body></html>

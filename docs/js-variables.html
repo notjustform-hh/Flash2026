@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JS primer — vars & types · Flash2026 Docs</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css">
+</head><body>
+<div class="layout">
+<aside class="sidebar"><a href="index.html" class="brand">Flash2026</a><div class="brand-sub">Documentation</div><nav><h4>Getting Started</h4><ul><li><a href="welcome.html">What is Flash2026?</a></li><li><a href="workspace.html">Workspace tour</a></li><li><a href="first-animation.html">Your first animation</a></li><li><a href="symbols-timeline.html">Symbols & the timeline</a></li><li><a href="publishing.html">Publishing & export</a></li></ul><h4>UI Guide</h4><ul><li><a href="stage.html">Stage & canvas</a></li><li><a href="tools-overview.html">Tools rail</a></li><li><a href="tool-select.html">Select tool</a></li><li><a href="tool-transform.html">Free Transform</a></li><li><a href="tool-shapes.html">Rect & Ellipse</a></li><li><a href="tool-pen.html">Pen tool</a></li><li><a href="tool-pencil.html">Pencil tool</a></li><li><a href="tool-text.html">Text tool</a></li><li><a href="tool-eyedropper.html">Eyedropper</a></li><li><a href="inspector-overview.html">Inspector overview</a></li><li><a href="inspector-transform.html">Transform properties</a></li><li><a href="inspector-anchors.html">Anchors (responsive)</a></li><li><a href="inspector-effects.html">Effects & gradients</a></li><li><a href="inspector-text.html">Text properties</a></li><li><a href="library.html">Library panel</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="grid-snap-onion.html">Grid, snap, onion</a></li></ul><h4>Scripting</h4><ul><li><a href="scripting-overview.html">Overview</a></li><li><a href="js-variables.html" class="current">JS primer — vars & types</a></li><li><a href="js-loops.html">Loops & conditionals</a></li><li><a href="js-functions.html">Functions & closures</a></li><li><a href="frame-scripts.html">Frame scripts</a></li><li><a href="this-and-root.html">_this & _root</a></li><li><a href="events.html">Events & listeners</a></li><li><a href="animation-loops.html">Animation loops</a></li><li><a href="patterns.html">Common patterns</a></li><li><a href="performance.html">Performance</a></li></ul><h4>API Reference</h4><ul><li><a href="api-movieclip-timeline.html">MovieClip · timeline</a></li><li><a href="api-movieclip-intro.html">MovieClip · introspect</a></li><li><a href="api-movieclip-events.html">MovieClip · events</a></li><li><a href="api-movieclip-scope.html">MovieClip · scope</a></li><li><a href="api-movieclip-create.html">MovieClip · create*</a></li><li><a href="api-movieclip-cache.html">MovieClip · cacheAsBitmap</a></li><li><a href="api-display-transform.html">DisplayObject · transform</a></li><li><a href="api-display-text.html">DisplayObject · text props</a></li><li><a href="api-display-duplicate.html">DisplayObject · duplicate</a></li><li><a href="api-display-events.html">DisplayObject · events</a></li><li><a href="api-audio.html">audio</a></li><li><a href="api-video.html">video</a></li><li><a href="api-timers.html">Timers</a></li><li><a href="api-loadfont.html">loadFont</a></li><li><a href="api-responsive.html">Responsive export</a></li></ul><h4>Reference</h4><ul><li><a href="shortcuts.html">Keyboard shortcuts</a></li><li><a href="snippets.html">Snippet generators</a></li><li><a href="file-format.html">File format (.nj)</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></nav></aside>
+<main class="content">
+<p class="breadcrumb"><a href="index.html">Docs</a> · Scripting</p>
+<h1>JS primer — vars & types</h1>
+<p class="lede">A short primer on JavaScript variables and value types — just enough to write confident frame scripts.</p>
+
+<p>If you've written any JavaScript you can skip this. If not: ten minutes here saves hours of confusion later.</p>
+
+<h2>Declaring variables</h2>
+<p>Three keywords: <code>var</code>, <code>let</code>, <code>const</code>. In frame scripts, <code>var</code> works reliably; <code>let</code> and <code>const</code> also work. For consistency with our examples, we use <code>var</code>.</p>
+<pre><code>var speed = 5;          // number
+var name  = 'hero';     // string
+var ready = true;       // boolean
+var parts = [1, 2, 3];  // array
+var data  = { x: 10, y: 20 };  // object
+var nothing = null;     // null
+// undefined is the "not assigned" value</code></pre>
+
+<h2>Types you'll use most</h2>
+<ul>
+  <li><strong>Number</strong> — integers and floats. <code>3.14</code>, <code>-10</code>, <code>Math.PI</code>.</li>
+  <li><strong>String</strong> — text in single or double quotes. <code>'hello'</code>, <code>"world"</code>.</li>
+  <li><strong>Boolean</strong> — <code>true</code> or <code>false</code>.</li>
+  <li><strong>Array</strong> — ordered list. Access with <code>arr[0]</code>.</li>
+  <li><strong>Object</strong> — key-value bag. Access with <code>obj.key</code> or <code>obj['key']</code>.</li>
+</ul>
+
+<h2>Math operators</h2>
+<pre><code>var a = 10 + 5;    // 15
+var b = 10 / 3;    // 3.333…
+var c = 10 % 3;    // 1 (remainder)
+var d = 2 ** 8;    // 256 (exponent)
+var e = Math.floor(b);  // 3
+var f = Math.max(10, 20);  // 20
+var g = Math.random();  // 0.0..1.0</code></pre>
+
+<h2>Comparison</h2>
+<p>Use triple-equals (<code>===</code> and <code>!==</code>) — avoids type-coercion surprises.</p>
+<pre><code>5 === 5       // true
+5 === '5'     // false (number vs string)
+5 !== 6       // true
+5 &gt; 3         // true</code></pre>
+
+<h2>String concatenation</h2>
+<pre><code>var greeting = 'Hello, ' + name + '!';
+// or template literals:
+var greeting2 = `Hello, ${name}!`;</code></pre>
+
+<div class="tip"><strong>Console.log</strong> anything to see its value. Output shows in the in-app Console panel — open it with the terminal icon in the top bar.</div>
+
+<footer class="page-nav"><a href="scripting-overview.html" class="prev"><span class="dir">← Previous</span><span class="title">Overview</span></a><a href="js-loops.html" class="next"><span class="dir">Next →</span><span class="title">Loops & conditionals</span></a></footer>
+</main></div></body></html>

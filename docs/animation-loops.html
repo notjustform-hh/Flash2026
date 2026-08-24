@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animation loops · Flash2026 Docs</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css">
+</head><body>
+<div class="layout">
+<aside class="sidebar"><a href="index.html" class="brand">Flash2026</a><div class="brand-sub">Documentation</div><nav><h4>Getting Started</h4><ul><li><a href="welcome.html">What is Flash2026?</a></li><li><a href="workspace.html">Workspace tour</a></li><li><a href="first-animation.html">Your first animation</a></li><li><a href="symbols-timeline.html">Symbols & the timeline</a></li><li><a href="publishing.html">Publishing & export</a></li></ul><h4>UI Guide</h4><ul><li><a href="stage.html">Stage & canvas</a></li><li><a href="tools-overview.html">Tools rail</a></li><li><a href="tool-select.html">Select tool</a></li><li><a href="tool-transform.html">Free Transform</a></li><li><a href="tool-shapes.html">Rect & Ellipse</a></li><li><a href="tool-pen.html">Pen tool</a></li><li><a href="tool-pencil.html">Pencil tool</a></li><li><a href="tool-text.html">Text tool</a></li><li><a href="tool-eyedropper.html">Eyedropper</a></li><li><a href="inspector-overview.html">Inspector overview</a></li><li><a href="inspector-transform.html">Transform properties</a></li><li><a href="inspector-anchors.html">Anchors (responsive)</a></li><li><a href="inspector-effects.html">Effects & gradients</a></li><li><a href="inspector-text.html">Text properties</a></li><li><a href="library.html">Library panel</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="grid-snap-onion.html">Grid, snap, onion</a></li></ul><h4>Scripting</h4><ul><li><a href="scripting-overview.html">Overview</a></li><li><a href="js-variables.html">JS primer — vars & types</a></li><li><a href="js-loops.html">Loops & conditionals</a></li><li><a href="js-functions.html">Functions & closures</a></li><li><a href="frame-scripts.html">Frame scripts</a></li><li><a href="this-and-root.html">_this & _root</a></li><li><a href="events.html">Events & listeners</a></li><li><a href="animation-loops.html" class="current">Animation loops</a></li><li><a href="patterns.html">Common patterns</a></li><li><a href="performance.html">Performance</a></li></ul><h4>API Reference</h4><ul><li><a href="api-movieclip-timeline.html">MovieClip · timeline</a></li><li><a href="api-movieclip-intro.html">MovieClip · introspect</a></li><li><a href="api-movieclip-events.html">MovieClip · events</a></li><li><a href="api-movieclip-scope.html">MovieClip · scope</a></li><li><a href="api-movieclip-create.html">MovieClip · create*</a></li><li><a href="api-movieclip-cache.html">MovieClip · cacheAsBitmap</a></li><li><a href="api-display-transform.html">DisplayObject · transform</a></li><li><a href="api-display-text.html">DisplayObject · text props</a></li><li><a href="api-display-duplicate.html">DisplayObject · duplicate</a></li><li><a href="api-display-events.html">DisplayObject · events</a></li><li><a href="api-audio.html">audio</a></li><li><a href="api-video.html">video</a></li><li><a href="api-timers.html">Timers</a></li><li><a href="api-loadfont.html">loadFont</a></li><li><a href="api-responsive.html">Responsive export</a></li></ul><h4>Reference</h4><ul><li><a href="shortcuts.html">Keyboard shortcuts</a></li><li><a href="snippets.html">Snippet generators</a></li><li><a href="file-format.html">File format (.nj)</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></nav></aside>
+<main class="content">
+<p class="breadcrumb"><a href="index.html">Docs</a> · Scripting</p>
+<h1>Animation loops</h1>
+<p class="lede">enterFrame vs setInterval. When each one fits.</p>
+
+<p>Two ways to run something repeatedly: <code>enterFrame</code> (fires at the movie's fps) and <code>setInterval</code> (fires at your chosen interval, usually close to display rate).</p>
+
+<h2>enterFrame</h2>
+<p>Fires once per integer-frame advance of the hosting MovieClip. For a 24 fps movie that's 24 calls/sec.</p>
+<pre><code>_this.on('enterFrame', function () {
+  _this.exposed.wheel.rotation += 0.1;  // 0.1 rad/frame → ~150°/sec at 24 fps
+});</code></pre>
+<p>Good for: timeline-coupled motion, per-beat logic, counters that advance with the timeline.</p>
+
+<h2>setInterval</h2>
+<p>Fires every <em>N</em> ms regardless of fps.</p>
+<pre><code>var id = setInterval(function () {
+  _this.exposed.ball.x += 2;  // ~60 fps at 16 ms
+}, 16);</code></pre>
+<p>Good for: smooth physics / simulation independent of the movie's fps, timers like countdowns.</p>
+
+<h2>Which to pick</h2>
+<table>
+<thead><tr><th>You need</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>Something that happens <em>per frame of the movie</em></td><td><code>enterFrame</code></td></tr>
+<tr><td>Silky-smooth 60fps motion even though the movie is 24fps</td><td><code>setInterval(fn, 16)</code></td></tr>
+<tr><td>A "once per second" heartbeat</td><td><code>setInterval(fn, 1000)</code></td></tr>
+<tr><td>A one-shot delayed action</td><td><code>setTimeout</code></td></tr>
+</tbody>
+</table>
+
+<h2>Cleanup</h2>
+<p>Both are cleaned up automatically when the timeline hits <code>stop()</code> or the user presses ⏮. If you need to stop earlier, keep the id and call <code>clearInterval(id)</code>.</p>
+
+<div class="note"><strong>Don't use <code>window.setInterval</code></strong> — use the bare <code>setInterval</code> injected into the script scope. It's a wrapper that tracks your timers so they actually halt on stop.</div>
+
+<footer class="page-nav"><a href="events.html" class="prev"><span class="dir">← Previous</span><span class="title">Events & listeners</span></a><a href="patterns.html" class="next"><span class="dir">Next →</span><span class="title">Common patterns</span></a></footer>
+</main></div></body></html>

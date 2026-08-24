@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance · Flash2026 Docs</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css">
+</head><body>
+<div class="layout">
+<aside class="sidebar"><a href="index.html" class="brand">Flash2026</a><div class="brand-sub">Documentation</div><nav><h4>Getting Started</h4><ul><li><a href="welcome.html">What is Flash2026?</a></li><li><a href="workspace.html">Workspace tour</a></li><li><a href="first-animation.html">Your first animation</a></li><li><a href="symbols-timeline.html">Symbols & the timeline</a></li><li><a href="publishing.html">Publishing & export</a></li></ul><h4>UI Guide</h4><ul><li><a href="stage.html">Stage & canvas</a></li><li><a href="tools-overview.html">Tools rail</a></li><li><a href="tool-select.html">Select tool</a></li><li><a href="tool-transform.html">Free Transform</a></li><li><a href="tool-shapes.html">Rect & Ellipse</a></li><li><a href="tool-pen.html">Pen tool</a></li><li><a href="tool-pencil.html">Pencil tool</a></li><li><a href="tool-text.html">Text tool</a></li><li><a href="tool-eyedropper.html">Eyedropper</a></li><li><a href="inspector-overview.html">Inspector overview</a></li><li><a href="inspector-transform.html">Transform properties</a></li><li><a href="inspector-anchors.html">Anchors (responsive)</a></li><li><a href="inspector-effects.html">Effects & gradients</a></li><li><a href="inspector-text.html">Text properties</a></li><li><a href="library.html">Library panel</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="grid-snap-onion.html">Grid, snap, onion</a></li></ul><h4>Scripting</h4><ul><li><a href="scripting-overview.html">Overview</a></li><li><a href="js-variables.html">JS primer — vars & types</a></li><li><a href="js-loops.html">Loops & conditionals</a></li><li><a href="js-functions.html">Functions & closures</a></li><li><a href="frame-scripts.html">Frame scripts</a></li><li><a href="this-and-root.html">_this & _root</a></li><li><a href="events.html">Events & listeners</a></li><li><a href="animation-loops.html">Animation loops</a></li><li><a href="patterns.html">Common patterns</a></li><li><a href="performance.html" class="current">Performance</a></li></ul><h4>API Reference</h4><ul><li><a href="api-movieclip-timeline.html">MovieClip · timeline</a></li><li><a href="api-movieclip-intro.html">MovieClip · introspect</a></li><li><a href="api-movieclip-events.html">MovieClip · events</a></li><li><a href="api-movieclip-scope.html">MovieClip · scope</a></li><li><a href="api-movieclip-create.html">MovieClip · create*</a></li><li><a href="api-movieclip-cache.html">MovieClip · cacheAsBitmap</a></li><li><a href="api-display-transform.html">DisplayObject · transform</a></li><li><a href="api-display-text.html">DisplayObject · text props</a></li><li><a href="api-display-duplicate.html">DisplayObject · duplicate</a></li><li><a href="api-display-events.html">DisplayObject · events</a></li><li><a href="api-audio.html">audio</a></li><li><a href="api-video.html">video</a></li><li><a href="api-timers.html">Timers</a></li><li><a href="api-loadfont.html">loadFont</a></li><li><a href="api-responsive.html">Responsive export</a></li></ul><h4>Reference</h4><ul><li><a href="shortcuts.html">Keyboard shortcuts</a></li><li><a href="snippets.html">Snippet generators</a></li><li><a href="file-format.html">File format (.nj)</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></nav></aside>
+<main class="content">
+<p class="breadcrumb"><a href="index.html">Docs</a> · Scripting</p>
+<h1>Performance</h1>
+<p class="lede">Where frame scripts get slow, and how to make them fast again.</p>
+
+<p>Flash2026 is fast until you create thousands of things. Here's how to keep it smooth.</p>
+
+<h2>The big one — cacheAsBitmap</h2>
+<p>If your clip's contents don't change per frame, freeze them into a texture:</p>
+<pre><code>// After spawning 1600 clones...
+_this.cacheAsBitmap(true);
+stop();</code></pre>
+<p>Pixi renders the subtree once into a RenderTexture at 2× resolution (retina-crisp) and reuses it on every subsequent frame. Our authoring loop also short-circuits — we skip re-processing 1600 Graphics per tick.</p>
+<p>If you later mutate a child: <code>_this.redraw();</code> to invalidate the cache. <code>_this.cacheAsBitmap(false);</code> to disable entirely.</p>
+
+<h2>Don't SVG-clear shapes you don't need to update</h2>
+<p>Changing a shape's <code>x</code> / <code>y</code> / <code>rotation</code> is cheap. Changing its <code>d</code> (path string) or <code>cornerRadius</code> is expensive — the engine re-parses the SVG. If you need both, prefer transform tweaks.</p>
+
+<h2>setInterval is not free</h2>
+<p>A <code>setInterval(fn, 16)</code> with heavy work inside will drop your frame rate. Measure: drop a <code>console.time('tick')</code> / <code>console.timeEnd('tick')</code> around the work. If it's > 4 ms, split it or do less per tick.</p>
+
+<h2>Off-stage rendering</h2>
+<p>Pixi does cull off-stage children for you, but your <em>script work</em> still runs. If you're iterating 1000 clones per frame to update one subset, track which subset needs an update separately.</p>
+
+<h2>When in doubt, profile</h2>
+<p>Open Chrome DevTools → Performance → Record. Run your movie for 3 seconds. Stop. The flame chart shows exactly which functions ate the frame budget. Our engine functions are named legibly (<code>drawSymbolInstance</code>, <code>resolveLayer</code>, etc.).</p>
+
+<div class="tip"><strong>Sanity ranges:</strong> a simple scene with &lt; 100 shapes should hit 60 fps effortlessly. 1000 shapes without cacheAsBitmap is borderline on a M1 laptop. 10 000 is the cacheAsBitmap territory.</div>
+
+<footer class="page-nav"><a href="patterns.html" class="prev"><span class="dir">← Previous</span><span class="title">Common patterns</span></a><a href="api-movieclip-timeline.html" class="next"><span class="dir">Next →</span><span class="title">MovieClip · timeline</span></a></footer>
+</main></div></body></html>

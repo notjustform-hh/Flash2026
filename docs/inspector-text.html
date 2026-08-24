@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text properties · Flash2026 Docs</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css">
+</head><body>
+<div class="layout">
+<aside class="sidebar"><a href="index.html" class="brand">Flash2026</a><div class="brand-sub">Documentation</div><nav><h4>Getting Started</h4><ul><li><a href="welcome.html">What is Flash2026?</a></li><li><a href="workspace.html">Workspace tour</a></li><li><a href="first-animation.html">Your first animation</a></li><li><a href="symbols-timeline.html">Symbols & the timeline</a></li><li><a href="publishing.html">Publishing & export</a></li></ul><h4>UI Guide</h4><ul><li><a href="stage.html">Stage & canvas</a></li><li><a href="tools-overview.html">Tools rail</a></li><li><a href="tool-select.html">Select tool</a></li><li><a href="tool-transform.html">Free Transform</a></li><li><a href="tool-shapes.html">Rect & Ellipse</a></li><li><a href="tool-pen.html">Pen tool</a></li><li><a href="tool-pencil.html">Pencil tool</a></li><li><a href="tool-text.html">Text tool</a></li><li><a href="tool-eyedropper.html">Eyedropper</a></li><li><a href="inspector-overview.html">Inspector overview</a></li><li><a href="inspector-transform.html">Transform properties</a></li><li><a href="inspector-anchors.html">Anchors (responsive)</a></li><li><a href="inspector-effects.html">Effects & gradients</a></li><li><a href="inspector-text.html" class="current">Text properties</a></li><li><a href="library.html">Library panel</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="grid-snap-onion.html">Grid, snap, onion</a></li></ul><h4>Scripting</h4><ul><li><a href="scripting-overview.html">Overview</a></li><li><a href="js-variables.html">JS primer — vars & types</a></li><li><a href="js-loops.html">Loops & conditionals</a></li><li><a href="js-functions.html">Functions & closures</a></li><li><a href="frame-scripts.html">Frame scripts</a></li><li><a href="this-and-root.html">_this & _root</a></li><li><a href="events.html">Events & listeners</a></li><li><a href="animation-loops.html">Animation loops</a></li><li><a href="patterns.html">Common patterns</a></li><li><a href="performance.html">Performance</a></li></ul><h4>API Reference</h4><ul><li><a href="api-movieclip-timeline.html">MovieClip · timeline</a></li><li><a href="api-movieclip-intro.html">MovieClip · introspect</a></li><li><a href="api-movieclip-events.html">MovieClip · events</a></li><li><a href="api-movieclip-scope.html">MovieClip · scope</a></li><li><a href="api-movieclip-create.html">MovieClip · create*</a></li><li><a href="api-movieclip-cache.html">MovieClip · cacheAsBitmap</a></li><li><a href="api-display-transform.html">DisplayObject · transform</a></li><li><a href="api-display-text.html">DisplayObject · text props</a></li><li><a href="api-display-duplicate.html">DisplayObject · duplicate</a></li><li><a href="api-display-events.html">DisplayObject · events</a></li><li><a href="api-audio.html">audio</a></li><li><a href="api-video.html">video</a></li><li><a href="api-timers.html">Timers</a></li><li><a href="api-loadfont.html">loadFont</a></li><li><a href="api-responsive.html">Responsive export</a></li></ul><h4>Reference</h4><ul><li><a href="shortcuts.html">Keyboard shortcuts</a></li><li><a href="snippets.html">Snippet generators</a></li><li><a href="file-format.html">File format (.nj)</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></nav></aside>
+<main class="content">
+<p class="breadcrumb"><a href="index.html">Docs</a> · UI Guide</p>
+<h1>Text properties</h1>
+<p class="lede">Text node properties: content, font, style, spacing, variable axes.</p>
+
+<p>Select a text node and the Inspector swaps in the full text-styling surface. Everything here is keyframable, so you can animate colour, weight, letter-spacing, or variable-font axes between keyframes.</p>
+
+<h2>Content</h2>
+<p>Multiline textarea. Newlines produce line breaks. For scripted content updates, use <code>_this.exposed.label.text = '...'</code> — writes go through an override layer and don't mutate the document.</p>
+
+<h2>Font</h2>
+<ul>
+  <li><strong>Family</strong> — any Google Fonts family name. The Export step auto-inserts a preload link for every family used.</li>
+  <li><strong>Size</strong> — in px.</li>
+  <li><strong>Weight</strong> — 100-900. Variable fonts smoothly interpolate; static fonts snap to the nearest available weight.</li>
+</ul>
+
+<h2>Style, Case, Align</h2>
+<p>Three segmented toggles. <em>Style</em>: Regular / Italic. <em>Case</em>: Aa / AA / aa. <em>Align</em>: left / centre / right.</p>
+
+<h2>Spacing</h2>
+<p>Line height (multiplier — <code>1.2</code> means 120 % of font size) and letter spacing (px, can be negative).</p>
+
+<h2>Variable axes</h2>
+<p>If the loaded font exposes variable axes, a panel appears with a slider per axis. Standard: <code>wght</code>, <code>wdth</code>, <code>slnt</code>, <code>opsz</code>. Custom axes are discovered automatically. Each axis is independently keyframable.</p>
+
+<div class="tip"><strong>Loading a custom font:</strong> <code>loadFont('My Font', 'url/to/file.woff2', { weight: '100 900' })</code> from a frame script. Then set the family name in the Inspector and you're done.</div>
+
+<footer class="page-nav"><a href="inspector-effects.html" class="prev"><span class="dir">← Previous</span><span class="title">Effects & gradients</span></a><a href="library.html" class="next"><span class="dir">Next →</span><span class="title">Library panel</span></a></footer>
+</main></div></body></html>

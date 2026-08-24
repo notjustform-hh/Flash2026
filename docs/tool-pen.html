@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pen tool · Flash2026 Docs</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css">
+</head><body>
+<div class="layout">
+<aside class="sidebar"><a href="index.html" class="brand">Flash2026</a><div class="brand-sub">Documentation</div><nav><h4>Getting Started</h4><ul><li><a href="welcome.html">What is Flash2026?</a></li><li><a href="workspace.html">Workspace tour</a></li><li><a href="first-animation.html">Your first animation</a></li><li><a href="symbols-timeline.html">Symbols & the timeline</a></li><li><a href="publishing.html">Publishing & export</a></li></ul><h4>UI Guide</h4><ul><li><a href="stage.html">Stage & canvas</a></li><li><a href="tools-overview.html">Tools rail</a></li><li><a href="tool-select.html">Select tool</a></li><li><a href="tool-transform.html">Free Transform</a></li><li><a href="tool-shapes.html">Rect & Ellipse</a></li><li><a href="tool-pen.html" class="current">Pen tool</a></li><li><a href="tool-pencil.html">Pencil tool</a></li><li><a href="tool-text.html">Text tool</a></li><li><a href="tool-eyedropper.html">Eyedropper</a></li><li><a href="inspector-overview.html">Inspector overview</a></li><li><a href="inspector-transform.html">Transform properties</a></li><li><a href="inspector-anchors.html">Anchors (responsive)</a></li><li><a href="inspector-effects.html">Effects & gradients</a></li><li><a href="inspector-text.html">Text properties</a></li><li><a href="library.html">Library panel</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="grid-snap-onion.html">Grid, snap, onion</a></li></ul><h4>Scripting</h4><ul><li><a href="scripting-overview.html">Overview</a></li><li><a href="js-variables.html">JS primer — vars & types</a></li><li><a href="js-loops.html">Loops & conditionals</a></li><li><a href="js-functions.html">Functions & closures</a></li><li><a href="frame-scripts.html">Frame scripts</a></li><li><a href="this-and-root.html">_this & _root</a></li><li><a href="events.html">Events & listeners</a></li><li><a href="animation-loops.html">Animation loops</a></li><li><a href="patterns.html">Common patterns</a></li><li><a href="performance.html">Performance</a></li></ul><h4>API Reference</h4><ul><li><a href="api-movieclip-timeline.html">MovieClip · timeline</a></li><li><a href="api-movieclip-intro.html">MovieClip · introspect</a></li><li><a href="api-movieclip-events.html">MovieClip · events</a></li><li><a href="api-movieclip-scope.html">MovieClip · scope</a></li><li><a href="api-movieclip-create.html">MovieClip · create*</a></li><li><a href="api-movieclip-cache.html">MovieClip · cacheAsBitmap</a></li><li><a href="api-display-transform.html">DisplayObject · transform</a></li><li><a href="api-display-text.html">DisplayObject · text props</a></li><li><a href="api-display-duplicate.html">DisplayObject · duplicate</a></li><li><a href="api-display-events.html">DisplayObject · events</a></li><li><a href="api-audio.html">audio</a></li><li><a href="api-video.html">video</a></li><li><a href="api-timers.html">Timers</a></li><li><a href="api-loadfont.html">loadFont</a></li><li><a href="api-responsive.html">Responsive export</a></li></ul><h4>Reference</h4><ul><li><a href="shortcuts.html">Keyboard shortcuts</a></li><li><a href="snippets.html">Snippet generators</a></li><li><a href="file-format.html">File format (.nj)</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></nav></aside>
+<main class="content">
+<p class="breadcrumb"><a href="index.html">Docs</a> · UI Guide</p>
+<h1>Pen tool</h1>
+<p class="lede">Click-to-place-points polyline tool.</p>
+
+<p>Shortcut: <kbd>P</kbd>. The Pen builds an open or closed polyline one click at a time.</p>
+
+<h2>Drawing</h2>
+<ol>
+  <li>Click to place the first anchor.</li>
+  <li>Click again for each subsequent point. A preview line follows your cursor.</li>
+  <li><strong>Double-click</strong> to finish with an open path.</li>
+  <li>Or click the starting anchor to finish with a <strong>closed</strong> path (filled).</li>
+</ol>
+<p><kbd>Esc</kbd> cancels any in-progress path without committing.</p>
+
+<h2>Open vs closed</h2>
+<p>Open paths use <em>stroke only</em> — fill is ignored. Closed paths use both fill and stroke. Flash2026 doesn't yet support curved bezier anchors in the Pen tool; every segment is a straight line. For curves, use the Pencil (free-drag) or import an SVG with <code>&lt;path&gt;</code>s defined.</p>
+
+<div class="note"><strong>Coming later:</strong> bezier control handles, smooth-corner toggles, and editable anchors after commit. For now, anchors are locked once the path is committed — to tweak, delete and redraw, or edit the raw path <code>d</code> string via a future Inspector field.</div>
+
+<h2>When to use Pen vs Pencil</h2>
+<ul>
+  <li><strong>Pen</strong> — you know the exact points: icons, arrows, precise diagrams.</li>
+  <li><strong>Pencil</strong> — you want the shape of the gesture: signatures, sketches, organic outlines.</li>
+</ul>
+
+<footer class="page-nav"><a href="tool-shapes.html" class="prev"><span class="dir">← Previous</span><span class="title">Rect & Ellipse</span></a><a href="tool-pencil.html" class="next"><span class="dir">Next →</span><span class="title">Pencil tool</span></a></footer>
+</main></div></body></html>

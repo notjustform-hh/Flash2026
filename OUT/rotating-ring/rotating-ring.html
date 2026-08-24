@@ -1,0 +1,1098 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rotating-ring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #0e0e0e; }
+  body { display: flex; align-items: center; justify-content: center; font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  #flash2026-stage canvas { max-width: 100%; max-height: 100vh; display: block; }
+  #flash2026-stage { line-height: 0; }
+</style>
+</head>
+<body>
+<div id="flash2026-stage"></div>
+<script src="https://cdn.jsdelivr.net/npm/pixi.js@8.6.6/dist/pixi.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pixi-filters@6.1.1/dist/browser/pixi-filters.min.js"></script>
+<script>
+window.__FLASH2026_DOC__ = {"version":1,"name":"rotating-ring","stage":{"width":720,"height":450,"background":"#0e0e0e","fps":60},"symbols":{"ringMain":{"id":"ringMain","name":"MainTimeline","type":"MovieClip","fps":24,"totalFrames":120,"layers":[{"id":"ringAct1","name":"Actions","kind":"actions","visible":true,"locked":false,"spans":[{"type":"keyframe","id":"ringKfA1","start":1,"length":1,"nodes":[]},{"type":"script","id":"ringSc01","start":5,"length":1,"source":"// Ring of 20 rotating rectangles.\n// The master 'blade' rect is invisible; 20 clones form the ring.\nself.scope.blades = [];\nself.scope.count = 24;\nself.scope.cx = 360;            // stage center x (720 / 2)\nself.scope.cy = 225;            // stage center y (450 / 2)\nself.scope.radius = 140;        // ring radius in px\nself.scope.counter = 0;\nself.scope.animSpeed = .25;\n\nfor (var i = 0; i < self.scope.count; i++) {\n  var a = (i / self.scope.count) * Math.PI * 2;\n  var clone = self.exposed.blade.duplicate({\n    x: self.scope.cx + Math.cos(a) * self.scope.radius,\n    y: self.scope.cy + Math.sin(a) * self.scope.radius,\n    rotation: a,\n  });\n  if (clone) self.scope.blades.push(clone);\n}\n\n// Hide the original so only the ring shows.\nself.exposed.blade.visible = false;\n\n// Rotate the whole formation — phase advances with the playhead.\nself.on('enterFrame', function () {\n  var rotSpeed = self.scope.animSpeed;                    // radians per frame\n  self.scope.counter+= self.scope.animSpeed;\n  var phase = self.scope.counter * rotSpeed;\n  var n = self.scope.blades.length;\n  for (var i = 0; i < n; i++) {\n    var a = (i / self.scope.count) * Math.PI * 2 + phase;\n    self.scope.blades[i].x = self.scope.cx + Math.cos(a) * self.scope.radius * Math.cos(self.scope.counter*.01);\n    self.scope.blades[i].y = self.scope.cy + Math.sin(a) * self.scope.radius * Math.sin(self.scope.counter * .01);\n    self.scope.blades[i].rotation = a;\n  }\n});\n"},{"type":"script","id":"N6YufXlb","start":10,"length":1,"source":"// frame script\ngotoAndPlay(6)"}]},{"id":"ringArt1","name":"Blade","kind":"normal","visible":true,"locked":false,"spans":[{"type":"keyframe","id":"ringKfR1","start":1,"length":120,"nodes":[{"kind":"shape","id":"ringBl01","instanceName":"blade","transform":{"x":351,"y":197,"scaleX":0.1388888888888889,"scaleY":0.9375,"rotation":0,"alpha":1,"visible":true},"d":"M-9.0,-28.0 H9.0 V28.0 H-9.0 Z","fill":"#a2d4ce","stroke":null,"strokeWidth":0,"bounds":{"x":-9,"y":-28,"width":18,"height":56},"shapeKind":"rect","cornerRadius":3}]}]}]}},"assets":{},"rootSymbolId":"ringMain","settings":{}};
+</script>
+<script>
+(async function () {
+  'use strict';
+
+  var doc = window.__FLASH2026_DOC__;
+  if (!doc) { console.error('[flash2026] no document'); return; }
+  if (!window.PIXI) { console.error('[flash2026] PIXI not loaded'); return; }
+
+  var PIXI_NS = window.PIXI;
+  var Application = PIXI_NS.Application;
+  var Container = PIXI_NS.Container;
+  var Graphics = PIXI_NS.Graphics;
+  var Text = PIXI_NS.Text;
+  var TextStyle = PIXI_NS.TextStyle;
+  var Sprite = PIXI_NS.Sprite;
+  var Assets = PIXI_NS.Assets;
+  var BlurFilter = PIXI_NS.BlurFilter;
+  // pixi-filters ships as window.filters (UMD) — fall back gracefully.
+  var PIXI_FX = window.filters || window.PixiFilters || {};
+
+  function __parseHex(css) {
+    if (!css) return 0;
+    var s = String(css).replace(/^#/, '');
+    if (s.length === 3) s = s.split('').map(function (c) { return c + c; }).join('');
+    if (s.length === 8) s = s.slice(0, 6);
+    var n = parseInt(s, 16);
+    return isFinite(n) ? n : 0;
+  }
+  function buildFilters(effects) {
+    if (!effects || effects.length === 0) return null;
+    var out = [];
+    for (var i = 0; i < effects.length; i++) {
+      var fx = effects[i];
+      try {
+        if (fx.kind === 'blur') {
+          out.push(new BlurFilter({ strength: Math.max(0, fx.strength), quality: Math.max(1, Math.min(8, fx.quality || 4)) }));
+        } else if (fx.kind === 'shadow' && PIXI_FX.DropShadowFilter) {
+          out.push(new PIXI_FX.DropShadowFilter({
+            color: __parseHex(fx.color),
+            offset: { x: fx.offsetX, y: fx.offsetY },
+            blur: Math.max(0, fx.blur),
+            alpha: Math.max(0, Math.min(1, fx.alpha)),
+          }));
+        } else if (fx.kind === 'glow' && PIXI_FX.GlowFilter) {
+          out.push(new PIXI_FX.GlowFilter({
+            color: __parseHex(fx.color),
+            distance: Math.max(0, fx.strength),
+            outerStrength: Math.max(0, Math.min(1, fx.alpha)) * 4,
+            innerStrength: 0,
+            quality: 0.2,
+          }));
+        } else if (fx.kind === 'innerShadow' && PIXI_FX.GlowFilter) {
+          out.push(new PIXI_FX.GlowFilter({
+            color: __parseHex(fx.color),
+            distance: Math.max(0, fx.blur),
+            outerStrength: 0,
+            innerStrength: Math.max(0, Math.min(1, fx.alpha)) * 4,
+            quality: 0.2,
+          }));
+        }
+      } catch (e) { console.warn('[flash2026] effect build failed', fx, e); }
+    }
+    return out.length === 0 ? null : out;
+  }
+
+  // ── Easings (Penner, public domain) ──────────────────────────────
+  var E = {
+    linear: function (t) { return t; },
+    easeInQuad:    function (t) { return t * t; },
+    easeOutQuad:   function (t) { return t * (2 - t); },
+    easeInOutQuad: function (t) { return t < .5 ? 2 * t * t : -1 + (4 - 2 * t) * t; },
+    easeInCubic:   function (t) { return t * t * t; },
+    easeOutCubic:  function (t) { return (--t) * t * t + 1; },
+    easeInOutCubic:function (t) { return t < .5 ? 4 * t * t * t : (t - 1) * (2 * t - 2) * (2 * t - 2) + 1; },
+    easeInQuart:   function (t) { return t * t * t * t; },
+    easeOutQuart:  function (t) { return 1 - (--t) * t * t * t; },
+    easeInOutQuart:function (t) { return t < .5 ? 8 * t * t * t * t : 1 - 8 * (--t) * t * t * t; },
+  };
+  function ease(id, t) { return (E[id] || E.linear)(Math.max(0, Math.min(1, t))); }
+
+  // ── Transform interpolation ──────────────────────────────────────
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function lerpAngle(a, b, t) {
+    var TAU = Math.PI * 2;
+    var diff = ((b - a) % TAU + TAU) % TAU;
+    if (diff > Math.PI) diff -= TAU;
+    return a + diff * t;
+  }
+  function interpTransform(a, b, t, easeId) {
+    var k = ease(easeId || 'linear', t);
+    return {
+      x: lerp(a.x, b.x, k),
+      y: lerp(a.y, b.y, k),
+      scaleX: lerp(a.scaleX, b.scaleX, k),
+      scaleY: lerp(a.scaleY, b.scaleY, k),
+      rotation: lerpAngle(a.rotation, b.rotation, k),
+      alpha: lerp(a.alpha, b.alpha, k),
+      visible: k < 1 ? a.visible : b.visible,
+    };
+  }
+
+  // ── Resolver ─────────────────────────────────────────────────────
+  function findCoveringKeyframe(spans, frame) {
+    var best = null;
+    for (var i = 0; i < spans.length; i++) {
+      var s = spans[i];
+      if (s.type !== 'keyframe') continue;
+      if (frame >= s.start && frame < s.start + s.length) {
+        if (!best || s.start > best.start) best = s;
+      }
+    }
+    return best;
+  }
+  function findCoveringTween(spans, frame) {
+    for (var i = 0; i < spans.length; i++) {
+      var s = spans[i];
+      if (s.type !== 'tween') continue;
+      if (frame >= s.start && frame < s.start + s.length) return s;
+    }
+    return null;
+  }
+  function kfById(spans, id) {
+    for (var i = 0; i < spans.length; i++) {
+      if (spans[i].id === id && spans[i].type === 'keyframe') return spans[i];
+    }
+    return null;
+  }
+  /** Flatten a spans array into the nodes visible at a given frame.
+      Shared between the main draw and applyLayerMasks. */
+  function resolveLayer(layer, frame) {
+    if (!layer.visible) return [];
+    var tween = findCoveringTween(layer.spans, frame);
+    if (tween) {
+      var from = kfById(layer.spans, tween.fromKeyframeId);
+      var to   = kfById(layer.spans, tween.toKeyframeId);
+      if (from && to) {
+        var rawT = (frame - tween.start) / Math.max(1, tween.length - 1);
+        var t = Math.max(0, Math.min(1, rawT));
+        var fromMap = {}, toMap = {}, ids = {};
+        for (var i = 0; i < from.nodes.length; i++) { fromMap[from.nodes[i].id] = from.nodes[i]; ids[from.nodes[i].id] = true; }
+        for (var j = 0; j < to.nodes.length;   j++) { toMap[to.nodes[j].id]     = to.nodes[j];     ids[to.nodes[j].id]     = true; }
+        var out = [];
+        for (var id in ids) {
+          var a = fromMap[id], b = toMap[id];
+          if (a && b) {
+            var tr = interpTransform(a.transform, b.transform, t, tween.ease);
+            out.push(Object.assign({}, a, { transform: tr }));
+          } else if (a) out.push(a);
+          else if (b)  out.push(b);
+        }
+        return out;
+      }
+    }
+    var kf = findCoveringKeyframe(layer.spans, frame);
+    return kf ? kf.nodes : [];
+  }
+
+  // ── Runtime state (overrides, listeners, compiled scripts) ──────
+  var overrides = {};        // nodeId -> partial Transform
+  var textOverrides = {};    // nodeId -> partial TextNode (text/fontSize/...)
+  var transientNodes = {};   // nodeId -> { layerId, node }  (proxy.duplicate)
+  var nodeListeners = {};    // nodeId -> event -> [fn]
+  var movieListeners = {};   // event -> [fn]  (MovieClip-level: enterFrame)
+  var compiledCache = {};    // spanId -> { source, fn }
+  var spanListeners = {};    // spanId -> [{nodeId, event, fn} | {movie,event,fn}]
+  var executingSpanId = null;
+  var lastFiredFrame = -1;
+  var globals = {};
+
+  function cloneRandomId() {
+    return 'c' + Math.random().toString(36).slice(2, 10);
+  }
+  function duplicateNode(sourceId, patch) {
+    // Find source on transient map first (clone-of-clone), then the doc.
+    var src = null;
+    var layerId = null;
+    if (transientNodes[sourceId]) {
+      src = transientNodes[sourceId].node;
+      layerId = transientNodes[sourceId].layerId;
+    } else {
+      var sym = doc.symbols[doc.rootSymbolId];
+      if (sym) outer: for (var i = 0; i < sym.layers.length; i++) {
+        var layer = sym.layers[i];
+        for (var j = 0; j < layer.spans.length; j++) {
+          var sp = layer.spans[j];
+          if (sp.type !== 'keyframe') continue;
+          for (var k = 0; k < sp.nodes.length; k++) {
+            if (sp.nodes[k].id === sourceId) {
+              src = sp.nodes[k]; layerId = layer.id; break outer;
+            }
+          }
+        }
+      }
+    }
+    if (!src) return null;
+    var nid = cloneRandomId();
+    // Auto-route transform keys (x/y/scaleX/...) from the patch into
+    // clone.transform so duplicate({ x: 100 }) actually moves the
+    // clone. Other keys (text / fontSize / fill / etc) go on top.
+    var TRANSFORM_KEYS = { x: 1, y: 1, scaleX: 1, scaleY: 1, rotation: 1, skewX: 1, skewY: 1, alpha: 1, visible: 1 };
+    var patchTr = {};
+    var patchRest = {};
+    if (patch) {
+      for (var kk in patch) {
+        if (kk === 'id' || kk === 'kind') continue;
+        if (kk === 'transform' && patch[kk] && typeof patch[kk] === 'object') {
+          for (var tk in patch[kk]) patchTr[tk] = patch[kk][tk];
+          continue;
+        }
+        if (TRANSFORM_KEYS[kk]) { patchTr[kk] = patch[kk]; continue; }
+        patchRest[kk] = patch[kk];
+      }
+    }
+    var clone = Object.assign({}, src, {
+      id: nid,
+      transform: Object.assign({}, src.transform, patchTr),
+      instanceName: undefined,
+    }, patchRest);
+    transientNodes[nid] = { layerId: layerId, node: clone };
+    return nid;
+  }
+
+  function removeTransientNode(nid) {
+    if (!transientNodes[nid]) {
+      console.warn('[flash2026] remove(): ' + nid + ' is not a transient clone — authored nodes cannot be removed at runtime.');
+      return false;
+    }
+    delete transientNodes[nid];
+    if (overrides[nid])     delete overrides[nid];
+    if (textOverrides[nid]) delete textOverrides[nid];
+    if (nodeListeners[nid]) delete nodeListeners[nid];
+    return true;
+  }
+
+  // Runtime-tracked timers. Scripts call the wrapped setInterval /
+  // setTimeout injected at compile time; we keep their IDs here so a
+  // self.stop() halts them instead of letting them fire forever.
+  var intervals = {};   // id -> true
+  var timeouts  = {};
+  function scriptSetInterval(fn, ms) {
+    var id = window.setInterval(function () {
+      try { fn(); } catch (e) { console.warn('[flash2026] setInterval handler error', e); }
+    }, ms);
+    intervals[id] = true;
+    return id;
+  }
+  function scriptClearInterval(id) {
+    if (intervals[id]) { delete intervals[id]; window.clearInterval(id); }
+  }
+  function scriptSetTimeout(fn, ms) {
+    var id = window.setTimeout(function () {
+      delete timeouts[id];
+      try { fn(); } catch (e) { console.warn('[flash2026] setTimeout handler error', e); }
+    }, ms);
+    timeouts[id] = true;
+    return id;
+  }
+  function scriptClearTimeout(id) {
+    if (timeouts[id]) { delete timeouts[id]; window.clearTimeout(id); }
+  }
+  function clearAllTimers() {
+    for (var k in intervals) window.clearInterval(Number(k));
+    for (var k2 in timeouts)  window.clearTimeout(Number(k2));
+    intervals = {}; timeouts = {};
+  }
+  function clearTransientNodes() { transientNodes = {}; }
+
+  // Script-exposed font loader. Same API as authoring: loadFont(family, url, [descriptors]).
+  var loadedFonts = {};
+  function scriptLoadFont(family, url, descriptors) {
+    var key = family + '|' + url;
+    if (loadedFonts[key]) return loadedFonts[key].loaded.then(function () { return loadedFonts[key]; });
+    if (typeof FontFace === 'undefined' || !document.fonts) {
+      return Promise.reject(new Error('FontFace API not available'));
+    }
+    var src = /^url\(/.test(url) ? url : 'url(' + JSON.stringify(url) + ')';
+    var face = new FontFace(family, src, descriptors || {});
+    loadedFonts[key] = face;
+    document.fonts.add(face);
+    return face.load().then(function (loaded) {
+      console.log('[flash2026] loaded font "' + family + '" from ' + url);
+      return loaded;
+    }).catch(function (err) {
+      console.warn('[flash2026] loadFont failed for "' + family + '"', err);
+      throw err;
+    });
+  }
+
+  function clearSpanListeners(spanId) {
+    var list = spanListeners[spanId];
+    if (!list) return;
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i];
+      var bucket;
+      if (e.movie) {
+        bucket = movieListeners[e.event];
+      } else {
+        bucket = (nodeListeners[e.nodeId] || {})[e.event];
+      }
+      if (bucket) {
+        var idx = bucket.indexOf(e.fn);
+        if (idx !== -1) bucket.splice(idx, 1);
+      }
+    }
+    spanListeners[spanId] = null;
+  }
+
+  function splitHex(paint) {
+    if (!paint) return { color: 'none', opacity: 0 };
+    if (paint.charAt && paint.charAt(0) === '#' && paint.length === 9) {
+      var a = parseInt(paint.slice(7, 9), 16);
+      return { color: paint.slice(0, 7), opacity: isFinite(a) ? a / 255 : 1 };
+    }
+    return { color: paint, opacity: 1 };
+  }
+  function applyOverride(node) {
+    var ov  = overrides[node.id];
+    var tex = textOverrides[node.id];
+    if (!ov && !tex) return node;
+    var next = node;
+    if (ov)  next = Object.assign({}, next, { transform: Object.assign({}, next.transform, ov) });
+    if (tex && next.kind === 'text') next = Object.assign({}, next, tex);
+    return next;
+  }
+
+  // ── Exposed child + DisplayObject proxy ──────────────────────────
+  function findNodeById(id) {
+    var sym = doc.symbols[doc.rootSymbolId];
+    if (!sym) return null;
+    var f = Math.floor(playhead);
+    for (var i = 0; i < sym.layers.length; i++) {
+      var resolved = resolveLayer(sym.layers[i], f);
+      for (var j = 0; j < resolved.length; j++) {
+        if (resolved[j].id === id) return resolved[j];
+      }
+    }
+    return null;
+  }
+  function makeDisplayProxy(nodeId) {
+    var props = ['x','y','scaleX','scaleY','rotation','alpha','visible'];
+    var p = {};
+    props.forEach(function (k) {
+      Object.defineProperty(p, k, {
+        get: function () {
+          var n = findNodeById(nodeId);
+          return n ? n.transform[k] : undefined;
+        },
+        set: function (v) {
+          var cur = overrides[nodeId] || {};
+          cur[k] = v; overrides[nodeId] = cur;
+        },
+      });
+    });
+    // Text-node props: read from the doc (falling back through text
+    // override), write into textOverrides. Harmless on shapes — the
+    // applyOverride path only merges textOverrides onto text nodes.
+    var textProps = ['text','fontSize','fontFamily','fontWeight','fill'];
+    textProps.forEach(function (k) {
+      Object.defineProperty(p, k, {
+        get: function () {
+          var ov = textOverrides[nodeId];
+          if (ov && ov[k] !== undefined) return ov[k];
+          var n = findNodeById(nodeId);
+          return n ? n[k] : undefined;
+        },
+        set: function (v) {
+          var cur = textOverrides[nodeId] || {};
+          cur[k] = v; textOverrides[nodeId] = cur;
+        },
+      });
+    });
+    p.on = function (evt, fn) {
+      if (typeof fn !== 'function') return;
+      nodeListeners[nodeId] = nodeListeners[nodeId] || {};
+      nodeListeners[nodeId][evt] = nodeListeners[nodeId][evt] || [];
+      nodeListeners[nodeId][evt].push(fn);
+      if (executingSpanId) {
+        spanListeners[executingSpanId] = spanListeners[executingSpanId] || [];
+        spanListeners[executingSpanId].push({ nodeId: nodeId, event: evt, fn: fn });
+      }
+    };
+    p.off = function (evt, fn) {
+      var list = (nodeListeners[nodeId] || {})[evt];
+      if (!list) return;
+      var idx = list.indexOf(fn);
+      if (idx !== -1) list.splice(idx, 1);
+    };
+    p.duplicate = function (patch) {
+      var nid = duplicateNode(nodeId, patch);
+      if (!nid) return undefined;
+      return makeDisplayProxy(nid);
+    };
+    p.remove = function () { return removeTransientNode(nodeId); };
+    return p;
+  }
+
+  // ── Self (MovieClip) proxy ───────────────────────────────────────
+  function resolveFrameLabel(target) {
+    if (typeof target === 'number') return Math.max(1, Math.floor(target));
+    var sym = doc.symbols[doc.rootSymbolId];
+    if (!sym) return 1;
+    for (var i = 0; i < sym.layers.length; i++) {
+      var spans = sym.layers[i].spans;
+      for (var j = 0; j < spans.length; j++) {
+        if (spans[j].type === 'keyframe' && spans[j].label === target) return spans[j].start;
+      }
+    }
+    return 1;
+  }
+  var self_ = {
+    get currentFrame() { return Math.floor(playhead); },
+    get currentLabel() { return null; },
+    get exposed() {
+      return new Proxy({}, {
+        get: function (_t, name) {
+          if (typeof name !== 'string') return undefined;
+          var sym = doc.symbols[doc.rootSymbolId];
+          if (!sym) return undefined;
+          var f = Math.floor(playhead);
+          for (var i = 0; i < sym.layers.length; i++) {
+            var nodes = resolveLayer(sym.layers[i], f);
+            for (var j = 0; j < nodes.length; j++) {
+              if (nodes[j].instanceName === name) return makeDisplayProxy(nodes[j].id);
+            }
+          }
+          return undefined;
+        },
+      });
+    },
+    scope: {},
+    stop:        function () { console.log('[flash2026] stop() — isPlaying → false, frame', Math.floor(playhead)); isPlaying = false; clearAllTimers(); stopAllAudio(); clearTransientNodes(); },
+    play:        function () { console.log('[flash2026] play() — isPlaying → true, frame', Math.floor(playhead));  isPlaying = true; lastMs = performance.now(); },
+    gotoAndPlay: function (f) { console.log('[flash2026] gotoAndPlay(', f, ')'); playhead = resolveFrameLabel(f); isPlaying = true; lastMs = performance.now(); },
+    gotoAndStop: function (f) { console.log('[flash2026] gotoAndStop(', f, ')'); playhead = resolveFrameLabel(f); isPlaying = false; clearAllTimers(); clearTransientNodes(); },
+    // MovieClip-level events. Only 'enterFrame' is wired for now —
+    // fires once per integer frame advance from tick() below.
+    on:  function (evt, fn) {
+      if (typeof fn !== 'function') return;
+      movieListeners[evt] = movieListeners[evt] || [];
+      movieListeners[evt].push(fn);
+      if (executingSpanId) {
+        spanListeners[executingSpanId] = spanListeners[executingSpanId] || [];
+        spanListeners[executingSpanId].push({ movie: true, event: evt, fn: fn });
+      }
+    },
+    off: function (evt, fn) {
+      var list = movieListeners[evt];
+      if (!list) return;
+      var idx = list.indexOf(fn);
+      if (idx !== -1) list.splice(idx, 1);
+    },
+  };
+
+  // Audio playback — mirror of authoring runtime. Track HTMLAudioElement
+  // instances so self.stop() / clearAllTimers() can halt them.
+  var audioEls = {};
+  function resolveAudioSrc(src) {
+    if (!src) return null;
+    if (/^(https?:|data:|blob:|file:)/.test(src)) return src;
+    var a = doc.assets && doc.assets[src];
+    if (a && a.kind === 'audio') return a.data;
+    return src;
+  }
+  function stopAllAudio() {
+    for (var k in audioEls) {
+      try { audioEls[k].pause(); audioEls[k].currentTime = 0; } catch (e) {}
+    }
+    audioEls = {};
+  }
+  var audio = {
+    play: function (src, opts) {
+      var url = resolveAudioSrc(src);
+      if (!url) return;
+      var existing = audioEls[src];
+      if (existing) { existing.currentTime = 0; existing.play().catch(function(){}); return; }
+      try {
+        var el = new Audio(url);
+        el.loop = Boolean(opts && opts.loop);
+        el.volume = Math.max(0, Math.min(1, (opts && opts.volume) != null ? opts.volume : 1));
+        audioEls[src] = el;
+        el.play().catch(function (err) { console.warn('[flash2026] audio.play failed', err); });
+      } catch (e) { console.warn('[flash2026] audio create failed', e); }
+    },
+    stop: function (src) {
+      var el = audioEls[src];
+      if (!el) return;
+      try { el.pause(); el.currentTime = 0; } catch (e) {}
+      delete audioEls[src];
+    },
+  };
+  var video = { seekAndPlay: function () {}, stop: function () {} };
+
+  function compileScript(src, spanId) {
+    try {
+      return new Function(
+        'self','globals','audio','video',
+        'stop','play','gotoAndPlay','gotoAndStop',
+        'setInterval','clearInterval','setTimeout','clearTimeout',
+        'loadFont',
+        src
+      );
+    } catch (e) {
+      console.warn('[flash2026] script compile error', spanId, e);
+      return function () {};
+    }
+  }
+  function runScript(span) {
+    clearSpanListeners(span.id);
+    var c = compiledCache[span.id];
+    if (!c || c.source !== span.source) {
+      c = { source: span.source, fn: compileScript(span.source, span.id) };
+      compiledCache[span.id] = c;
+    }
+    executingSpanId = span.id;
+    try {
+      c.fn(
+        self_, globals, audio, video,
+        function () { self_.stop(); },
+        function () { self_.play(); },
+        function (f) { self_.gotoAndPlay(f); },
+        function (f) { self_.gotoAndStop(f); },
+        scriptSetInterval, scriptClearInterval,
+        scriptSetTimeout,  scriptClearTimeout,
+        scriptLoadFont
+      );
+    } catch (e) {
+      console.warn('[flash2026] script runtime error', span.id, e);
+    } finally {
+      executingSpanId = null;
+    }
+  }
+
+  function fireScriptsAt(f) {
+    var sym = doc.symbols[doc.rootSymbolId];
+    if (!sym) return;
+    var fired = 0;
+    for (var i = 0; i < sym.layers.length; i++) {
+      var spans = sym.layers[i].spans;
+      for (var j = 0; j < spans.length; j++) {
+        var sp = spans[j];
+        if (sp.start !== f) continue;
+        if (sp.type === 'script') { runScript(sp); fired++; }
+        else if (sp.type === 'audio') {
+          // Fire-on-crossing audio span — same semantics as a script
+          // calling audio.play(assetId).
+          audio.play(sp.assetId, { loop: Boolean(sp.loop), volume: sp.volume != null ? sp.volume : 1 });
+        }
+      }
+    }
+    if (fired > 0) console.log('[flash2026] fired', fired, 'script(s) at frame', f);
+    lastFiredFrame = f;
+  }
+
+  // ── Draw ─────────────────────────────────────────────────────────
+  var app = new Application();
+  await app.init({
+    width: doc.stage.width,
+    height: doc.stage.height,
+    background: doc.stage.background,
+    antialias: true,
+    resolution: window.devicePixelRatio || 1,
+    autoDensity: true,
+    preference: 'webgl',
+  });
+  var hostEl = document.getElementById('flash2026-stage') || document.body;
+  hostEl.appendChild(app.canvas);
+
+  var shapeCache = new Map();
+  var textCache  = new Map();
+
+  function wireEvents(target, nodeId) {
+    target.eventMode = 'static';
+    target.cursor = 'pointer';
+    target.removeAllListeners();
+    ['click','pointerdown','pointerup','pointerover','pointerout'].forEach(function (e) {
+      target.on(e, function (data) {
+        var l = (nodeListeners[nodeId] || {})[e];
+        if (!l) return;
+        var snap = l.slice();
+        for (var k = 0; k < snap.length; k++) {
+          if (typeof snap[k] !== 'function') continue;
+          try { snap[k](data); } catch (err) { console.warn(err); }
+        }
+      });
+    });
+  }
+
+  function stopsToSvg(stops) {
+    var parts = '';
+    for (var i = 0; i < stops.length; i++) {
+      var c = splitHex(stops[i].color);
+      var off = Math.max(0, Math.min(1, stops[i].offset));
+      parts += '<stop offset="' + off + '" stop-color="' + c.color + '" stop-opacity="' + c.opacity + '"/>';
+    }
+    return parts;
+  }
+  function gradientToDef(id, grad) {
+    if (grad.kind === 'linear') {
+      var a = ((grad.angle || 0) % 360) * Math.PI / 180;
+      var dx = Math.cos(a) * 0.5, dy = Math.sin(a) * 0.5;
+      return '<linearGradient id="' + id + '" gradientUnits="objectBoundingBox"' +
+        ' x1="' + (0.5 - dx) + '" y1="' + (0.5 - dy) +
+        '" x2="' + (0.5 + dx) + '" y2="' + (0.5 + dy) + '">' +
+        stopsToSvg(grad.stops) + '</linearGradient>';
+    }
+    var cx = grad.cx != null ? grad.cx : 0.5;
+    var cy = grad.cy != null ? grad.cy : 0.5;
+    var r  = grad.r  != null ? grad.r  : 0.5;
+    return '<radialGradient id="' + id + '" gradientUnits="objectBoundingBox"' +
+      ' cx="' + cx + '" cy="' + cy + '" r="' + r + '" fx="' + cx + '" fy="' + cy + '">' +
+      stopsToSvg(grad.stops) + '</radialGradient>';
+  }
+  function drawShape(g, shape) {
+    g.clear();
+    if (!shape.d) return;
+    try {
+      var fillIsGrad   = !!shape.gradientFill;
+      var strokeIsGrad = !!shape.gradientStroke;
+      var fp = splitHex(shape.fill);
+      var sp = splitHex(shape.stroke);
+      var defs = '';
+      var fAttr, strAttr;
+      if (fillIsGrad) {
+        var fid = 'g_f_' + shape.id;
+        defs += gradientToDef(fid, shape.gradientFill);
+        fAttr = 'fill="url(#' + fid + ')"';
+      } else {
+        fAttr = 'fill="' + fp.color + '" fill-opacity="' + fp.opacity + '"';
+      }
+      if (strokeIsGrad) {
+        var sid = 'g_s_' + shape.id;
+        defs += gradientToDef(sid, shape.gradientStroke);
+        strAttr = 'stroke="url(#' + sid + ')"';
+      } else {
+        strAttr = 'stroke="' + sp.color + '" stroke-opacity="' + sp.opacity + '"';
+      }
+      var svg =
+        '<svg xmlns="http://www.w3.org/2000/svg">' +
+        (defs ? '<defs>' + defs + '</defs>' : '') +
+        '<path d="' + shape.d + '" ' +
+          fAttr + ' ' + strAttr + ' ' +
+          'stroke-width="' + (shape.strokeWidth || 0) + '"/>' +
+        '</svg>';
+      g.svg(svg);
+    } catch (e) { console.warn('drawShape', e); }
+  }
+  function applyTransform(target, n) {
+    var t = n.transform;
+    target.position.set(t.x, t.y);
+    target.rotation = t.rotation;
+    target.scale.set(t.scaleX, t.scaleY);
+    if (target.skew) target.skew.set(t.skewX || 0, t.skewY || 0);
+    target.alpha = t.alpha;
+    target.visible = t.visible;
+  }
+
+  // Per-layer containers so layer order drives z-order on stage.
+  // Layers at index 0 (top of the timeline panel) render ON TOP of
+  // deeper layers — matches Flash Pro convention. Achieved via Pixi's
+  // sortableChildren + a zIndex assigned from the layer's array index.
+  var layerContainers = {};  // layerId -> Container
+  var PIXI_Container = PIXI_NS.Container;
+  function ensureLayerContainer(layerId, layerIndex, layerCount) {
+    var c = layerContainers[layerId];
+    if (!c) {
+      c = new PIXI_Container();
+      c.label = layerId;
+      app.stage.addChild(c);
+      layerContainers[layerId] = c;
+    }
+    // Top row (index 0) = highest zIndex = renders last = on top.
+    c.zIndex = (layerCount - 1) - layerIndex;
+    return c;
+  }
+
+  // Bitmap + video + instance caches (mirror of authoring pixiStage).
+  // Kept at module scope so they persist across draw() calls.
+  var bitmapEntries = {};   // key "layerId:nodeId" -> { sprite, mask, container }
+  var bitmapTextures = {};  // assetId -> Promise<Texture>
+  var videoEntries  = {};   // key "layerId:nodeId" -> { sprite, mask, container, video }
+  var instanceEntries = {}; // key "layerId:nodeId" -> { container, innerShape, innerText }
+  function loadBitmapTexture(assetId, dataUrl) {
+    if (bitmapTextures[assetId]) return bitmapTextures[assetId];
+    var p = Assets.load(dataUrl);
+    bitmapTextures[assetId] = p;
+    return p;
+  }
+
+  // Per-masked-layer mask graphics (mirror of authoring pixiStage).
+  var maskGfxByLayer = {};
+
+  function applyLayerMasks(layers) {
+    for (var i = 0; i < layers.length; i++) {
+      var l = layers[i];
+      if (l.kind !== 'masked') continue;
+      var maskLayer = null;
+      for (var j = i - 1; j >= 0; j--) {
+        var c = layers[j];
+        if (c.kind === 'mask')   { maskLayer = c; break; }
+        if (c.kind === 'masked') continue;
+        break;
+      }
+      var container = layerContainers[l.id];
+      if (!container) continue;
+      if (!maskLayer) { if (container.mask) container.mask = null; continue; }
+      var mg = maskGfxByLayer[l.id];
+      if (!mg) {
+        mg = new Graphics();
+        maskGfxByLayer[l.id] = mg;
+        app.stage.addChild(mg);
+      }
+      mg.clear();
+      // Re-resolve the mask layer's shapes at the current playhead.
+      var nodes = resolveLayer(maskLayer, playhead);
+      for (var k = 0; k < nodes.length; k++) {
+        var n = nodes[k];
+        if (n.kind !== 'shape') continue;
+        try {
+          mg.svg('<svg xmlns="http://www.w3.org/2000/svg"><path d="' + n.d + '" fill="#ffffff"/></svg>');
+        } catch (e) { /* ignore */ }
+        var t = n.transform;
+        mg.position.set(t.x, t.y);
+        mg.rotation = t.rotation;
+        mg.scale.set(t.scaleX, t.scaleY);
+      }
+      if (container.mask !== mg) container.mask = mg;
+    }
+  }
+
+  function draw() {
+    var sym = doc.symbols[doc.rootSymbolId];
+    if (!sym) return;
+    app.stage.sortableChildren = true;
+    var seenS = new Set(), seenT = new Set(), seenB = new Set(), seenV = new Set();
+    var seenLayers = {};
+    var layerCount = sym.layers.length;
+    for (var i = 0; i < layerCount; i++) {
+      var layer = sym.layers[i];
+      seenLayers[layer.id] = true;
+      var container = ensureLayerContainer(layer.id, i, layerCount);
+      var nodes = resolveLayer(layer, playhead);
+      // Append any transient clones that target this layer.
+      for (var tk in transientNodes) {
+        if (transientNodes[tk].layerId === layer.id) nodes.push(transientNodes[tk].node);
+      }
+      nodes = nodes.map(applyOverride);
+      for (var j = 0; j < nodes.length; j++) {
+        var n = nodes[j];
+        var key = layer.id + ':' + n.id;
+        try {
+        if (n.kind === 'shape') {
+          seenS.add(key);
+          var g = shapeCache.get(key);
+          var fresh = !g;
+          if (!g) {
+            g = new Graphics();
+            container.addChild(g);
+            shapeCache.set(key, g);
+          }
+          drawShape(g, n);
+          applyTransform(g, n);
+          g.filters = buildFilters(n.effects);
+          if (fresh) wireEvents(g, n.id);
+        } else if (n.kind === 'text') {
+          seenT.add(key);
+          var tt = textCache.get(key);
+          var freshT = !tt;
+          // Resolve defaults + textTransform inline — runtime template
+          // is self-contained (no imports), so we mirror the logic from
+          // resolveTextStyle() in the authoring engine. All props are
+          // guarded against undefined so old documents (saved before
+          // the Phase 1 extras existed) render at sensible defaults.
+          var rawText = n.text == null ? '' : String(n.text);
+          var xform   = n.textTransform || 'none';
+          var resolvedText =
+            xform === 'uppercase' ? rawText.toUpperCase() :
+            xform === 'lowercase' ? rawText.toLowerCase() : rawText;
+          var size    = (typeof n.fontSize === 'number' && n.fontSize > 0) ? n.fontSize : 24;
+          var family  = n.fontFamily || 'Inter';
+          var fill    = n.fill       || '#000000';
+          var weight  = n.fontWeight    != null ? String(n.fontWeight) : '400';
+          var style2  = n.fontStyle     || 'normal';
+          var align   = n.textAlign     || 'left';
+          var lhMult  = n.lineHeight    != null ? Number(n.lineHeight) : 1.2;
+          var lsp     = n.letterSpacing != null ? Number(n.letterSpacing) : 0;
+          var lhPx    = Math.round(size * lhMult);
+          // Variable-font axes -> CSS font-variation-settings string.
+          // Applied to the Pixi canvas element; browsers honor it when
+          // rendering canvas 2D text (Chromium yes; Safari partially).
+          var fvs = n.fontVariationSettings;
+          if (fvs && typeof fvs === 'object') {
+            var entries = [];
+            for (var ax in fvs) {
+              if (Object.prototype.hasOwnProperty.call(fvs, ax) && isFinite(fvs[ax])) {
+                entries.push('"' + ax + '" ' + fvs[ax]);
+              }
+            }
+            var fvsCss = entries.join(', ');
+            if (fvsCss) app.canvas.style.fontVariationSettings = fvsCss;
+          }
+          if (!tt) {
+            tt = new Text({
+              text: resolvedText,
+              style: new TextStyle({
+                fontSize: size,
+                fontFamily: family,
+                fill: fill,
+                fontWeight: weight,
+                fontStyle: style2,
+                align: align,
+                letterSpacing: lsp,
+                lineHeight: lhPx,
+              }),
+            });
+            container.addChild(tt);
+            textCache.set(key, tt);
+          }
+          if (tt.text !== resolvedText) tt.text = resolvedText;
+          var st = tt.style;
+          if (st.fontSize      !== size)   st.fontSize      = size;
+          if (st.fontFamily    !== family) st.fontFamily    = family;
+          if (st.fill          !== fill)   st.fill          = fill;
+          if (st.fontWeight    !== weight) st.fontWeight    = weight;
+          if (st.fontStyle     !== style2) st.fontStyle     = style2;
+          if (st.align         !== align)  st.align         = align;
+          if (st.letterSpacing !== lsp)    st.letterSpacing = lsp;
+          if (st.lineHeight    !== lhPx)   st.lineHeight    = lhPx;
+          applyTransform(tt, n);
+          tt.filters = buildFilters(n.effects);
+          if (freshT) wireEvents(tt, n.id);
+        } else if (n.kind === 'bitmap') {
+          seenB.add(key);
+          var entry = bitmapEntries[key];
+          if (!entry) {
+            var bContainer = new Container();
+            var bSprite = new Sprite();
+            var bMask = new Graphics();
+            bContainer.addChild(bSprite);
+            bContainer.addChild(bMask);
+            bSprite.mask = bMask;
+            container.addChild(bContainer);
+            entry = { sprite: bSprite, mask: bMask, container: bContainer, assetId: null };
+            bitmapEntries[key] = entry;
+            wireEvents(bSprite, n.id);
+          }
+          // Swap texture when the asset changes.
+          var asset = doc.assets && doc.assets[n.assetId];
+          if (asset && asset.data && entry.assetId !== n.assetId) {
+            (function (capturedKey, capturedAssetId) {
+              loadBitmapTexture(capturedAssetId, asset.data).then(function (tex) {
+                var e2 = bitmapEntries[capturedKey];
+                if (e2 && e2.assetId === capturedAssetId) e2.sprite.texture = tex;
+              }).catch(function (err) { console.warn('[flash2026] bitmap decode failed', err); });
+            })(key, n.assetId);
+            entry.assetId = n.assetId;
+          }
+          entry.sprite.width  = n.bounds.width;
+          entry.sprite.height = n.bounds.height;
+          var cp  = n.crop || null;
+          var cpX = cp ? cp.x : 0;
+          var cpY = cp ? cp.y : 0;
+          var cpW = cp ? cp.width  : n.bounds.width;
+          var cpH = cp ? cp.height : n.bounds.height;
+          var radius = Math.max(0, Math.min(
+            Math.min(cpW, cpH) / 2,
+            (n.cornerRadius != null ? n.cornerRadius : 0)
+          ));
+          entry.mask.clear();
+          if (radius > 0) {
+            entry.mask.roundRect(cpX, cpY, cpW, cpH, radius).fill({ color: 0xffffff });
+          } else {
+            entry.mask.rect(cpX, cpY, cpW, cpH).fill({ color: 0xffffff });
+          }
+          var tr = n.transform;
+          entry.container.position.set(tr.x, tr.y);
+          entry.container.rotation = tr.rotation;
+          entry.container.scale.set(tr.scaleX, tr.scaleY);
+          entry.container.alpha = tr.alpha;
+          entry.container.visible = tr.visible;
+          entry.container.filters = buildFilters(n.effects);
+        } else if (n.kind === 'instance') {
+          // Nested MovieClip: resolve the referenced symbol's layers
+          // at a local playhead locked to the parent's (Phase 1).
+          var ie = instanceEntries[key];
+          if (!ie) {
+            var icon = new Container();
+            container.addChild(icon);
+            ie = { container: icon, innerShape: {}, innerText: {} };
+            instanceEntries[key] = ie;
+          }
+          var it = n.transform;
+          ie.container.position.set(it.x, it.y);
+          ie.container.rotation = it.rotation;
+          ie.container.scale.set(it.scaleX, it.scaleY);
+          ie.container.alpha = it.alpha;
+          ie.container.visible = it.visible;
+          var nestSym = doc.symbols[n.symbolId];
+          if (nestSym) {
+            var total = Math.max(1, nestSym.totalFrames);
+            var local = ((Math.floor(playhead) - 1) % total + total) % total + 1;
+            var nestedSeenS = {}, nestedSeenT = {};
+            for (var il = 0; il < nestSym.layers.length; il++) {
+              var sublayer = nestSym.layers[il];
+              var subnodes = resolveLayer(sublayer, local);
+              for (var im = 0; im < subnodes.length; im++) {
+                var sn = subnodes[im];
+                if (sn.kind === 'shape') {
+                  nestedSeenS[sn.id] = true;
+                  var sg = ie.innerShape[sn.id];
+                  if (!sg) { sg = new Graphics(); ie.container.addChild(sg); ie.innerShape[sn.id] = sg; }
+                  drawShape(sg, sn);
+                  applyTransform(sg, sn);
+                } else if (sn.kind === 'text') {
+                  nestedSeenT[sn.id] = true;
+                  var st = ie.innerText[sn.id];
+                  if (!st) {
+                    st = new Text({ text: sn.text || '', style: new TextStyle({
+                      fontSize: sn.fontSize || 24,
+                      fontFamily: sn.fontFamily || 'Inter',
+                      fill: sn.fill || '#000000',
+                    }) });
+                    ie.container.addChild(st);
+                    ie.innerText[sn.id] = st;
+                  }
+                  st.text = sn.text || '';
+                  applyTransform(st, sn);
+                }
+              }
+            }
+            // Prune nested nodes that dropped out this frame.
+            Object.keys(ie.innerShape).forEach(function (kk) {
+              if (!nestedSeenS[kk]) { ie.innerShape[kk].destroy(); delete ie.innerShape[kk]; }
+            });
+            Object.keys(ie.innerText).forEach(function (kk) {
+              if (!nestedSeenT[kk]) { ie.innerText[kk].destroy(); delete ie.innerText[kk]; }
+            });
+          }
+        } else if (n.kind === 'video') {
+          seenV.add(key);
+          var ve = videoEntries[key];
+          var vasset = doc.assets && doc.assets[n.assetId];
+          if (!ve) {
+            var vcon = new Container();
+            var vsp  = new Sprite();
+            var vmk  = new Graphics();
+            var vel  = document.createElement('video');
+            vel.loop = n.loop !== false;
+            vel.muted = n.muted !== false;
+            vel.autoplay = true;
+            vel.playsInline = true;
+            vel.crossOrigin = 'anonymous';
+            if (vasset && vasset.data) { vel.src = vasset.data; vel.play().catch(function(){}); }
+            vcon.addChild(vsp); vcon.addChild(vmk);
+            vsp.mask = vmk;
+            container.addChild(vcon);
+            ve = { sprite: vsp, mask: vmk, container: vcon, video: vel };
+            videoEntries[key] = ve;
+            wireEvents(vsp, n.id);
+            try { vsp.texture = PIXI_NS.Texture.from(vel); }
+            catch (e) { console.warn('[flash2026] video texture failed', e); }
+          }
+          if (vasset && vasset.data && ve.video.src !== vasset.data) {
+            ve.video.src = vasset.data; ve.video.play().catch(function(){});
+          }
+          ve.video.loop = n.loop !== false;
+          ve.video.muted = n.muted !== false;
+          ve.video.volume = Math.max(0, Math.min(1, n.volume != null ? n.volume : 1));
+          ve.sprite.width = n.bounds.width;
+          ve.sprite.height = n.bounds.height;
+          var vradius = Math.max(0, Math.min(
+            Math.min(n.bounds.width, n.bounds.height) / 2,
+            (n.cornerRadius != null ? n.cornerRadius : 0)
+          ));
+          ve.mask.clear();
+          if (vradius > 0) ve.mask.roundRect(0, 0, n.bounds.width, n.bounds.height, vradius).fill({ color: 0xffffff });
+          else             ve.mask.rect(0, 0, n.bounds.width, n.bounds.height).fill({ color: 0xffffff });
+          var vtr = n.transform;
+          ve.container.position.set(vtr.x, vtr.y);
+          ve.container.rotation = vtr.rotation;
+          ve.container.scale.set(vtr.scaleX, vtr.scaleY);
+          ve.container.alpha = vtr.alpha;
+          ve.container.visible = vtr.visible;
+          ve.container.filters = buildFilters(n.effects);
+        }
+        } catch (drawErr) {
+          console.warn('[flash2026] draw error for node', n && n.id, drawErr);
+        }
+      }
+    }
+    shapeCache.forEach(function (g, k) { if (!seenS.has(k)) { g.destroy(); shapeCache.delete(k); } });
+    textCache.forEach(function (t, k)  { if (!seenT.has(k)) { t.destroy(); textCache.delete(k); } });
+    Object.keys(bitmapEntries).forEach(function (k) {
+      if (!seenB.has(k)) {
+        bitmapEntries[k].container.destroy({ children: true });
+        delete bitmapEntries[k];
+      }
+    });
+    Object.keys(videoEntries).forEach(function (k) {
+      if (!seenV.has(k)) {
+        try { videoEntries[k].video.pause(); } catch (e) {}
+        videoEntries[k].container.destroy({ children: true });
+        delete videoEntries[k];
+      }
+    });
+
+    // Apply masks after layer containers are populated.
+    applyLayerMasks(sym.layers);
+  }
+
+  // ── Playhead loop ────────────────────────────────────────────────
+  var playhead = 1;
+  var isPlaying = true;
+  var lastMs = performance.now();
+  var sym = doc.symbols[doc.rootSymbolId];
+  var fps = (sym && sym.fps) || doc.stage.fps || 24;
+  var totalFrames = (sym && sym.totalFrames) || 1;
+
+  console.log('[flash2026] runtime starting — frames:', totalFrames, 'fps:', fps);
+
+  // Fire scripts at starting frame immediately (matches authoring's onPlayStart).
+  try { fireScriptsAt(Math.floor(playhead)); }
+  catch (e) { console.error('[flash2026] frame-1 script error', e); }
+
+  function fireEnterFrame() {
+    var list = movieListeners.enterFrame;
+    if (!list || list.length === 0) return;
+    var snap = list.slice();
+    for (var i = 0; i < snap.length; i++) {
+      try { snap[i](); }
+      catch (e) { console.warn('[flash2026] enterFrame handler error', e); }
+    }
+  }
+
+  function tick(ms) {
+    try {
+      var dt = (ms - lastMs) / 1000;
+      lastMs = ms;
+      if (isPlaying) {
+        var prev = playhead;
+        var next = prev + dt * fps;
+        if (next >= totalFrames + 1) {
+          next = 1 + ((next - 1) % totalFrames);
+          lastFiredFrame = -1;
+        }
+        playhead = next;
+        var prevI = Math.floor(prev);
+        var nextI = Math.floor(next);
+        // Fire enterFrame + scripts for every integer frame crossed
+        // during this tick. Same semantics as the authoring runtime.
+        if (nextI >= prevI) {
+          for (var f = prevI + 1; f <= nextI; f++) {
+            if (f !== lastFiredFrame) { fireEnterFrame(); fireScriptsAt(f); }
+          }
+        } else {
+          for (var f1 = prevI + 1; f1 <= totalFrames; f1++) {
+            if (f1 !== lastFiredFrame) { fireEnterFrame(); fireScriptsAt(f1); }
+          }
+          for (var f2 = 1; f2 <= nextI; f2++) {
+            if (f2 !== lastFiredFrame) { fireEnterFrame(); fireScriptsAt(f2); }
+          }
+        }
+      }
+      draw();
+    } catch (e) {
+      console.error('[flash2026] tick error', e);
+      // Intentionally continue — a single bad frame shouldn't stop
+      // the rest of the movie from playing.
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

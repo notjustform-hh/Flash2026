@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Common patterns · Flash2026 Docs</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css">
+</head><body>
+<div class="layout">
+<aside class="sidebar"><a href="index.html" class="brand">Flash2026</a><div class="brand-sub">Documentation</div><nav><h4>Getting Started</h4><ul><li><a href="welcome.html">What is Flash2026?</a></li><li><a href="workspace.html">Workspace tour</a></li><li><a href="first-animation.html">Your first animation</a></li><li><a href="symbols-timeline.html">Symbols & the timeline</a></li><li><a href="publishing.html">Publishing & export</a></li></ul><h4>UI Guide</h4><ul><li><a href="stage.html">Stage & canvas</a></li><li><a href="tools-overview.html">Tools rail</a></li><li><a href="tool-select.html">Select tool</a></li><li><a href="tool-transform.html">Free Transform</a></li><li><a href="tool-shapes.html">Rect & Ellipse</a></li><li><a href="tool-pen.html">Pen tool</a></li><li><a href="tool-pencil.html">Pencil tool</a></li><li><a href="tool-text.html">Text tool</a></li><li><a href="tool-eyedropper.html">Eyedropper</a></li><li><a href="inspector-overview.html">Inspector overview</a></li><li><a href="inspector-transform.html">Transform properties</a></li><li><a href="inspector-anchors.html">Anchors (responsive)</a></li><li><a href="inspector-effects.html">Effects & gradients</a></li><li><a href="inspector-text.html">Text properties</a></li><li><a href="library.html">Library panel</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="grid-snap-onion.html">Grid, snap, onion</a></li></ul><h4>Scripting</h4><ul><li><a href="scripting-overview.html">Overview</a></li><li><a href="js-variables.html">JS primer — vars & types</a></li><li><a href="js-loops.html">Loops & conditionals</a></li><li><a href="js-functions.html">Functions & closures</a></li><li><a href="frame-scripts.html">Frame scripts</a></li><li><a href="this-and-root.html">_this & _root</a></li><li><a href="events.html">Events & listeners</a></li><li><a href="animation-loops.html">Animation loops</a></li><li><a href="patterns.html" class="current">Common patterns</a></li><li><a href="performance.html">Performance</a></li></ul><h4>API Reference</h4><ul><li><a href="api-movieclip-timeline.html">MovieClip · timeline</a></li><li><a href="api-movieclip-intro.html">MovieClip · introspect</a></li><li><a href="api-movieclip-events.html">MovieClip · events</a></li><li><a href="api-movieclip-scope.html">MovieClip · scope</a></li><li><a href="api-movieclip-create.html">MovieClip · create*</a></li><li><a href="api-movieclip-cache.html">MovieClip · cacheAsBitmap</a></li><li><a href="api-display-transform.html">DisplayObject · transform</a></li><li><a href="api-display-text.html">DisplayObject · text props</a></li><li><a href="api-display-duplicate.html">DisplayObject · duplicate</a></li><li><a href="api-display-events.html">DisplayObject · events</a></li><li><a href="api-audio.html">audio</a></li><li><a href="api-video.html">video</a></li><li><a href="api-timers.html">Timers</a></li><li><a href="api-loadfont.html">loadFont</a></li><li><a href="api-responsive.html">Responsive export</a></li></ul><h4>Reference</h4><ul><li><a href="shortcuts.html">Keyboard shortcuts</a></li><li><a href="snippets.html">Snippet generators</a></li><li><a href="file-format.html">File format (.nj)</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></nav></aside>
+<main class="content">
+<p class="breadcrumb"><a href="index.html">Docs</a> · Scripting</p>
+<h1>Common patterns</h1>
+<p class="lede">Recipes for the things people want to do: spawn, follow, respond, randomise.</p>
+
+
+<h2>Spawn a grid</h2>
+<pre><code>for (var r = 0; r &lt; 20; r++) {
+  for (var c = 0; c &lt; 20; c++) {
+    _this.createRect({
+      x: c * 20, y: r * 20, width: 18, height: 18,
+      fill: '#2E9BFA', cornerRadius: 2,
+    });
+  }
+}
+_this.cacheAsBitmap(true);  // freeze — see Performance
+stop();</code></pre>
+
+<h2>Spawn in a circle</h2>
+<pre><code>var count = 30;
+var cx = 360, cy = 225, r = 120;
+for (var i = 0; i &lt; count; i++) {
+  var a = (i / count) * Math.PI * 2;
+  _this.createRect({
+    x: cx + Math.cos(a) * r,
+    y: cy + Math.sin(a) * r,
+    width: 12, height: 12,
+    fill: '#2E9BFA',
+    rotation: a,
+  });
+}
+stop();</code></pre>
+
+<h2>Follow a moving target</h2>
+<pre><code>_this.on('enterFrame', function () {
+  _this.exposed.shadow.x = _this.exposed.ball.x + 4;
+  _this.exposed.shadow.y = _this.exposed.ball.y + 4;
+});</code></pre>
+
+<h2>Fire-and-forget particle</h2>
+<pre><code>_this.exposed.button.on('click', function () {
+  var p = _this.createRect({ x: 100, y: 100, width: 8, height: 8, fill: '#2E9BFA' });
+  if (!p) return;
+  var vy = -4;
+  var id = setInterval(function () {
+    p.y += vy;
+    vy += 0.2;  // gravity
+    p.alpha -= 0.02;
+    if (p.alpha &lt;= 0) { clearInterval(id); p.remove(); }
+  }, 16);
+});</code></pre>
+
+<h2>Text that types itself out</h2>
+<pre><code>var full = 'Hello, world.';
+var i = 0;
+var id = setInterval(function () {
+  _this.exposed.label.text = full.slice(0, ++i);
+  if (i &gt;= full.length) clearInterval(id);
+}, 60);</code></pre>
+
+<h2>Menu from data</h2>
+<pre><code>var items = [
+  { id: 'home',   label: 'Home' },
+  { id: 'about',  label: 'About' },
+  { id: 'contact',label: 'Contact' },
+];
+
+items.forEach(function (item, i) {
+  var bg = _this.createRect({
+    x: 0, y: i * 40, width: 160, height: 32,
+    fill: '#2E9BFA', cornerRadius: 4,
+  });
+  _this.createText({ x: 12, y: i * 40 + 8, text: item.label, fontSize: 14 });
+  (function (id) {
+    bg.on('click', function () { _root.scope.setNav &amp;&amp; _root.scope.setNav(id); });
+  })(item.id);
+});</code></pre>
+
+<footer class="page-nav"><a href="animation-loops.html" class="prev"><span class="dir">← Previous</span><span class="title">Animation loops</span></a><a href="performance.html" class="next"><span class="dir">Next →</span><span class="title">Performance</span></a></footer>
+</main></div></body></html>

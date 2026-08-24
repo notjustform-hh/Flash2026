@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions & closures · Flash2026 Docs</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css">
+</head><body>
+<div class="layout">
+<aside class="sidebar"><a href="index.html" class="brand">Flash2026</a><div class="brand-sub">Documentation</div><nav><h4>Getting Started</h4><ul><li><a href="welcome.html">What is Flash2026?</a></li><li><a href="workspace.html">Workspace tour</a></li><li><a href="first-animation.html">Your first animation</a></li><li><a href="symbols-timeline.html">Symbols & the timeline</a></li><li><a href="publishing.html">Publishing & export</a></li></ul><h4>UI Guide</h4><ul><li><a href="stage.html">Stage & canvas</a></li><li><a href="tools-overview.html">Tools rail</a></li><li><a href="tool-select.html">Select tool</a></li><li><a href="tool-transform.html">Free Transform</a></li><li><a href="tool-shapes.html">Rect & Ellipse</a></li><li><a href="tool-pen.html">Pen tool</a></li><li><a href="tool-pencil.html">Pencil tool</a></li><li><a href="tool-text.html">Text tool</a></li><li><a href="tool-eyedropper.html">Eyedropper</a></li><li><a href="inspector-overview.html">Inspector overview</a></li><li><a href="inspector-transform.html">Transform properties</a></li><li><a href="inspector-anchors.html">Anchors (responsive)</a></li><li><a href="inspector-effects.html">Effects & gradients</a></li><li><a href="inspector-text.html">Text properties</a></li><li><a href="library.html">Library panel</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="grid-snap-onion.html">Grid, snap, onion</a></li></ul><h4>Scripting</h4><ul><li><a href="scripting-overview.html">Overview</a></li><li><a href="js-variables.html">JS primer — vars & types</a></li><li><a href="js-loops.html">Loops & conditionals</a></li><li><a href="js-functions.html" class="current">Functions & closures</a></li><li><a href="frame-scripts.html">Frame scripts</a></li><li><a href="this-and-root.html">_this & _root</a></li><li><a href="events.html">Events & listeners</a></li><li><a href="animation-loops.html">Animation loops</a></li><li><a href="patterns.html">Common patterns</a></li><li><a href="performance.html">Performance</a></li></ul><h4>API Reference</h4><ul><li><a href="api-movieclip-timeline.html">MovieClip · timeline</a></li><li><a href="api-movieclip-intro.html">MovieClip · introspect</a></li><li><a href="api-movieclip-events.html">MovieClip · events</a></li><li><a href="api-movieclip-scope.html">MovieClip · scope</a></li><li><a href="api-movieclip-create.html">MovieClip · create*</a></li><li><a href="api-movieclip-cache.html">MovieClip · cacheAsBitmap</a></li><li><a href="api-display-transform.html">DisplayObject · transform</a></li><li><a href="api-display-text.html">DisplayObject · text props</a></li><li><a href="api-display-duplicate.html">DisplayObject · duplicate</a></li><li><a href="api-display-events.html">DisplayObject · events</a></li><li><a href="api-audio.html">audio</a></li><li><a href="api-video.html">video</a></li><li><a href="api-timers.html">Timers</a></li><li><a href="api-loadfont.html">loadFont</a></li><li><a href="api-responsive.html">Responsive export</a></li></ul><h4>Reference</h4><ul><li><a href="shortcuts.html">Keyboard shortcuts</a></li><li><a href="snippets.html">Snippet generators</a></li><li><a href="file-format.html">File format (.nj)</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></nav></aside>
+<main class="content">
+<p class="breadcrumb"><a href="index.html">Docs</a> · Scripting</p>
+<h1>Functions & closures</h1>
+<p class="lede">Functions, arguments, closures — the mechanics of storing and reusing behaviour.</p>
+
+
+<h2>Declaring a function</h2>
+<pre><code>function greet(name) {
+  return 'Hello, ' + name + '!';
+}
+
+console.log(greet('world'));  // 'Hello, world!'</code></pre>
+
+<h2>Function expressions</h2>
+<p>Same thing, assigned to a variable. Useful when you're passing a function as an argument (to an event listener, setInterval, etc.).</p>
+<pre><code>var greet = function (name) {
+  return 'Hello, ' + name + '!';
+};</code></pre>
+
+<h2>Arrow functions</h2>
+<p>Modern compact syntax. One difference worth knowing: arrow functions don't rebind <code>this</code>, which in frame scripts is usually what you want anyway.</p>
+<pre><code>var square = function (x) { return x * x; };
+var square2 = (x) =&gt; x * x;       // equivalent
+var add     = (a, b) =&gt; a + b;</code></pre>
+
+<h2>Closures — the superpower</h2>
+<p>A function "remembers" variables from where it was created. This is what lets each click handler know its own item id in a loop:</p>
+<pre><code>for (var i = 0; i &lt; 5; i++) {
+  // IIFE captures i by value → each handler has its own copy.
+  (function (index) {
+    setTimeout(function () { console.log(index); }, 100);
+  })(i);
+}
+// Logs: 0, 1, 2, 3, 4</code></pre>
+<p>Without the IIFE, all five handlers would log <code>5</code> — JavaScript's <code>var</code> is function-scoped, not block-scoped.</p>
+
+<h2>Default arguments</h2>
+<pre><code>function spawn(x, y, size) {
+  if (size === undefined) size = 20;
+  _this.createRect({ x: x, y: y, width: size, height: size });
+}
+
+spawn(100, 100);      // uses default size = 20
+spawn(200, 200, 40);  // explicit size</code></pre>
+
+<div class="tip"><strong>On this and _this:</strong> always use <code>_this</code> (the Flash-style global) inside frame scripts — plain <code>this</code> is either <code>undefined</code> or the global object, never what you want.</div>
+
+<footer class="page-nav"><a href="js-loops.html" class="prev"><span class="dir">← Previous</span><span class="title">Loops & conditionals</span></a><a href="frame-scripts.html" class="next"><span class="dir">Next →</span><span class="title">Frame scripts</span></a></footer>
+</main></div></body></html>

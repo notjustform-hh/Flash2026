@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is Flash2026? · Flash2026 Docs</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css">
+</head><body>
+<div class="layout">
+<aside class="sidebar">
+<a href="index.html" class="brand">Flash2026</a>
+<div class="brand-sub">Documentation</div>
+<nav>
+<h4>Getting Started</h4><ul>
+<li><a href="welcome.html" class="current">What is Flash2026?</a></li>
+<li><a href="workspace.html">Workspace tour</a></li>
+<li><a href="first-animation.html">Your first animation</a></li>
+<li><a href="symbols-timeline.html">Symbols &amp; the timeline</a></li>
+<li><a href="publishing.html">Publishing &amp; export</a></li></ul>
+<h4>UI Guide</h4><ul>
+<li><a href="stage.html">Stage &amp; canvas</a></li>
+<li><a href="tools-overview.html">Tools rail</a></li>
+<li><a href="tool-select.html">Select tool</a></li>
+<li><a href="tool-transform.html">Free Transform</a></li>
+<li><a href="tool-shapes.html">Rect &amp; Ellipse</a></li>
+<li><a href="tool-pen.html">Pen tool</a></li>
+<li><a href="tool-pencil.html">Pencil tool</a></li>
+<li><a href="tool-text.html">Text tool</a></li>
+<li><a href="tool-eyedropper.html">Eyedropper</a></li>
+<li><a href="inspector-overview.html">Inspector overview</a></li>
+<li><a href="inspector-transform.html">Transform properties</a></li>
+<li><a href="inspector-anchors.html">Anchors (responsive)</a></li>
+<li><a href="inspector-effects.html">Effects &amp; gradients</a></li>
+<li><a href="inspector-text.html">Text properties</a></li>
+<li><a href="library.html">Library panel</a></li>
+<li><a href="timeline.html">Timeline</a></li>
+<li><a href="grid-snap-onion.html">Grid, snap, onion</a></li></ul>
+<h4>Scripting</h4><ul>
+<li><a href="scripting-overview.html">Overview</a></li>
+<li><a href="js-variables.html">JS primer — vars &amp; types</a></li>
+<li><a href="js-loops.html">Loops &amp; conditionals</a></li>
+<li><a href="js-functions.html">Functions &amp; closures</a></li>
+<li><a href="frame-scripts.html">Frame scripts</a></li>
+<li><a href="this-and-root.html">_this &amp; _root</a></li>
+<li><a href="events.html">Events &amp; listeners</a></li>
+<li><a href="animation-loops.html">Animation loops</a></li>
+<li><a href="patterns.html">Common patterns</a></li>
+<li><a href="performance.html">Performance</a></li></ul>
+<h4>API Reference</h4><ul>
+<li><a href="api-movieclip-timeline.html">MovieClip · timeline</a></li>
+<li><a href="api-movieclip-intro.html">MovieClip · introspect</a></li>
+<li><a href="api-movieclip-events.html">MovieClip · events</a></li>
+<li><a href="api-movieclip-scope.html">MovieClip · scope</a></li>
+<li><a href="api-movieclip-create.html">MovieClip · create*</a></li>
+<li><a href="api-movieclip-cache.html">MovieClip · cacheAsBitmap</a></li>
+<li><a href="api-display-transform.html">DisplayObject · transform</a></li>
+<li><a href="api-display-text.html">DisplayObject · text props</a></li>
+<li><a href="api-display-duplicate.html">DisplayObject · duplicate</a></li>
+<li><a href="api-display-events.html">DisplayObject · events</a></li>
+<li><a href="api-audio.html">audio</a></li>
+<li><a href="api-video.html">video</a></li>
+<li><a href="api-timers.html">Timers</a></li>
+<li><a href="api-loadfont.html">loadFont</a></li>
+<li><a href="api-responsive.html">Responsive export</a></li></ul>
+<h4>Reference</h4><ul>
+<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+<li><a href="snippets.html">Snippet generators</a></li>
+<li><a href="file-format.html">File format (.nj)</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li></ul>
+</nav></aside>
+<main class="content">
+<p class="breadcrumb"><a href="index.html">Docs</a> · Getting Started</p>
+<h1>What is Flash2026?</h1>
+<p class="lede">A browser-native reimplementation of Adobe Flash's authoring model —
+timeline, keyframes, symbols, JavaScript frame scripts — that exports to a single
+self-contained HTML file. Think "Flash without the plugin," using modern web
+primitives under the hood.</p>
+
+<h2>Who it's for</h2>
+<p>People who want the directness of Flash-era authoring — <em>draw a shape, set a
+keyframe, move it, play it</em> — without the AS3 bytecode and without shipping a
+proprietary runtime. If you grew up with the Flash timeline and miss how fast
+it let you iterate on short interactive pieces, this should feel like coming home.</p>
+<p>It also works as a lightweight alternative to After Effects for simple motion
+graphics, or to Rive / Lottie for interactive UI microinteractions — with the
+advantage that your output is just HTML + JavaScript + PixiJS.</p>
+
+<h2>What it's not</h2>
+<ul>
+  <li><strong>Not a code editor.</strong> You can write frame scripts, but it's not a place to build a whole app.</li>
+  <li><strong>Not a 3D tool.</strong> Everything happens in a 2D canvas; transform is x/y/scale/rotation/skew.</li>
+  <li><strong>Not a real-time collaboration tool.</strong> One author at a time; projects live as local <code>.nj</code> files.</li>
+  <li><strong>Not a game engine.</strong> No physics, no scene graph APIs beyond what a timeline needs.</li>
+</ul>
+
+<h2>How it compares</h2>
+<table>
+<thead><tr><th>Tool</th><th>Best at</th><th>Why you might pick Flash2026 instead</th></tr></thead>
+<tbody>
+<tr><td>Adobe Animate</td><td>Legacy Flash workflows</td><td>Modern browser output, no plugin, JS not AS3, free.</td></tr>
+<tr><td>After Effects</td><td>Film-quality compositing</td><td>Exports to HTML, not .mov. Runs in a browser.</td></tr>
+<tr><td>Rive</td><td>State machines, bone rigs</td><td>Timeline-first mental model; JS scripting instead of visual logic nodes.</td></tr>
+<tr><td>Lottie (via AE)</td><td>Vector playback in apps</td><td>Interactivity + scripts, not just a static animation blob.</td></tr>
+<tr><td>Framer Motion</td><td>React component choreography</td><td>No build step, no framework. Draw first, script second.</td></tr>
+</tbody>
+</table>
+
+<h2>Three things to try first</h2>
+<ol>
+  <li>Draw a rectangle on stage, <kbd>F6</kbd> a keyframe ten frames along, move it, press <kbd>Space</kbd>. That's the whole core loop.</li>
+  <li>Open the Library (top-right), hit <kbd>+</kbd>, draw inside the new MovieClip. Drag the clip back onto the main stage. You just made a nested timeline.</li>
+  <li>Press <kbd>F9</kbd> on an empty frame. Type <code>stop();</code>. Save, press Play, watch the playhead stop at that frame.</li>
+</ol>
+
+<div class="tip"><strong>Up next:</strong> take a tour of the workspace so you know what everything is called before we use it.</div>
+
+<footer class="page-nav">
+<a href="index.html" class="prev"><span class="dir">← Back</span><span class="title">Docs home</span></a>
+<a href="workspace.html" class="next"><span class="dir">Next →</span><span class="title">Workspace tour</span></a>
+</footer>
+</main></div></body></html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools rail · Flash2026 Docs</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css">
+</head><body>
+<div class="layout">
+<aside class="sidebar"><a href="index.html" class="brand">Flash2026</a><div class="brand-sub">Documentation</div><nav><h4>Getting Started</h4><ul><li><a href="welcome.html">What is Flash2026?</a></li><li><a href="workspace.html">Workspace tour</a></li><li><a href="first-animation.html">Your first animation</a></li><li><a href="symbols-timeline.html">Symbols & the timeline</a></li><li><a href="publishing.html">Publishing & export</a></li></ul><h4>UI Guide</h4><ul><li><a href="stage.html">Stage & canvas</a></li><li><a href="tools-overview.html" class="current">Tools rail</a></li><li><a href="tool-select.html">Select tool</a></li><li><a href="tool-transform.html">Free Transform</a></li><li><a href="tool-shapes.html">Rect & Ellipse</a></li><li><a href="tool-pen.html">Pen tool</a></li><li><a href="tool-pencil.html">Pencil tool</a></li><li><a href="tool-text.html">Text tool</a></li><li><a href="tool-eyedropper.html">Eyedropper</a></li><li><a href="inspector-overview.html">Inspector overview</a></li><li><a href="inspector-transform.html">Transform properties</a></li><li><a href="inspector-anchors.html">Anchors (responsive)</a></li><li><a href="inspector-effects.html">Effects & gradients</a></li><li><a href="inspector-text.html">Text properties</a></li><li><a href="library.html">Library panel</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="grid-snap-onion.html">Grid, snap, onion</a></li></ul><h4>Scripting</h4><ul><li><a href="scripting-overview.html">Overview</a></li><li><a href="js-variables.html">JS primer — vars & types</a></li><li><a href="js-loops.html">Loops & conditionals</a></li><li><a href="js-functions.html">Functions & closures</a></li><li><a href="frame-scripts.html">Frame scripts</a></li><li><a href="this-and-root.html">_this & _root</a></li><li><a href="events.html">Events & listeners</a></li><li><a href="animation-loops.html">Animation loops</a></li><li><a href="patterns.html">Common patterns</a></li><li><a href="performance.html">Performance</a></li></ul><h4>API Reference</h4><ul><li><a href="api-movieclip-timeline.html">MovieClip · timeline</a></li><li><a href="api-movieclip-intro.html">MovieClip · introspect</a></li><li><a href="api-movieclip-events.html">MovieClip · events</a></li><li><a href="api-movieclip-scope.html">MovieClip · scope</a></li><li><a href="api-movieclip-create.html">MovieClip · create*</a></li><li><a href="api-movieclip-cache.html">MovieClip · cacheAsBitmap</a></li><li><a href="api-display-transform.html">DisplayObject · transform</a></li><li><a href="api-display-text.html">DisplayObject · text props</a></li><li><a href="api-display-duplicate.html">DisplayObject · duplicate</a></li><li><a href="api-display-events.html">DisplayObject · events</a></li><li><a href="api-audio.html">audio</a></li><li><a href="api-video.html">video</a></li><li><a href="api-timers.html">Timers</a></li><li><a href="api-loadfont.html">loadFont</a></li><li><a href="api-responsive.html">Responsive export</a></li></ul><h4>Reference</h4><ul><li><a href="shortcuts.html">Keyboard shortcuts</a></li><li><a href="snippets.html">Snippet generators</a></li><li><a href="file-format.html">File format (.nj)</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></nav></aside>
+<main class="content">
+<p class="breadcrumb"><a href="index.html">Docs</a> · UI Guide</p>
+<h1>Tools rail</h1>
+<p class="lede">The vertical strip on the left edge. Eight tools and two colour swatches.</p>
+
+<p>Each tool has a single-letter shortcut you can press any time focus isn't in a text field or the code editor.</p>
+
+<table>
+<thead><tr><th>Key</th><th>Tool</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td><kbd>V</kbd></td><td>Select</td><td>Hit-test and drag. Alt-drag duplicates.</td></tr>
+<tr><td><kbd>T</kbd></td><td>Free Transform</td><td>Adds mid-edge skew handles on top of Select's behaviour.</td></tr>
+<tr><td><kbd>R</kbd></td><td>Rect</td><td>Drag to draw.</td></tr>
+<tr><td><kbd>O</kbd></td><td>Ellipse</td><td>Drag to draw. Hold <kbd>⇧</kbd> for a circle.</td></tr>
+<tr><td><kbd>P</kbd></td><td>Pen</td><td>Click points, double-click to finish.</td></tr>
+<tr><td><kbd>B</kbd></td><td>Pencil</td><td>Free-drag polyline.</td></tr>
+<tr><td><kbd>A</kbd></td><td>Text</td><td>Click to place, type to edit.</td></tr>
+<tr><td><kbd>I</kbd></td><td>Eyedropper</td><td>Click a shape to sample its fill into the paint defaults.</td></tr>
+</tbody>
+</table>
+
+<h2>Paint defaults</h2>
+<p>The two squares at the bottom of the rail are <strong>fill</strong> (filled square) and <strong>stroke</strong> (outlined square). They set the colour for the <em>next</em> shape you draw, not for the currently-selected shape. To change the colour of a selection, use the Fill / Stroke rows in the Inspector.</p>
+<p>Click a swatch to open a colour picker. Drag from the picker to any other swatch (or to the Inspector's colour rows) to copy a colour across.</p>
+
+<div class="tip"><strong>Tool modifiers</strong> (hold during drag):
+<ul>
+  <li><kbd>⇧</kbd> — rect / ellipse: constrain to square / circle. Pen: 45° snap.</li>
+  <li><kbd>⌥</kbd> — rect / ellipse: draw from centre out. Select: duplicate-drag.</li>
+  <li><kbd>⇧</kbd><kbd>⌥</kbd> — combines both.</li>
+</ul>
+</div>
+
+<footer class="page-nav"><a href="stage.html" class="prev"><span class="dir">← Previous</span><span class="title">Stage & canvas</span></a><a href="tool-select.html" class="next"><span class="dir">Next →</span><span class="title">Select tool</span></a></footer>
+</main></div></body></html>

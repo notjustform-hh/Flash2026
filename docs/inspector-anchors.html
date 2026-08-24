@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anchors (responsive) · Flash2026 Docs</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css">
+</head><body>
+<div class="layout">
+<aside class="sidebar"><a href="index.html" class="brand">Flash2026</a><div class="brand-sub">Documentation</div><nav><h4>Getting Started</h4><ul><li><a href="welcome.html">What is Flash2026?</a></li><li><a href="workspace.html">Workspace tour</a></li><li><a href="first-animation.html">Your first animation</a></li><li><a href="symbols-timeline.html">Symbols & the timeline</a></li><li><a href="publishing.html">Publishing & export</a></li></ul><h4>UI Guide</h4><ul><li><a href="stage.html">Stage & canvas</a></li><li><a href="tools-overview.html">Tools rail</a></li><li><a href="tool-select.html">Select tool</a></li><li><a href="tool-transform.html">Free Transform</a></li><li><a href="tool-shapes.html">Rect & Ellipse</a></li><li><a href="tool-pen.html">Pen tool</a></li><li><a href="tool-pencil.html">Pencil tool</a></li><li><a href="tool-text.html">Text tool</a></li><li><a href="tool-eyedropper.html">Eyedropper</a></li><li><a href="inspector-overview.html">Inspector overview</a></li><li><a href="inspector-transform.html">Transform properties</a></li><li><a href="inspector-anchors.html" class="current">Anchors (responsive)</a></li><li><a href="inspector-effects.html">Effects & gradients</a></li><li><a href="inspector-text.html">Text properties</a></li><li><a href="library.html">Library panel</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="grid-snap-onion.html">Grid, snap, onion</a></li></ul><h4>Scripting</h4><ul><li><a href="scripting-overview.html">Overview</a></li><li><a href="js-variables.html">JS primer — vars & types</a></li><li><a href="js-loops.html">Loops & conditionals</a></li><li><a href="js-functions.html">Functions & closures</a></li><li><a href="frame-scripts.html">Frame scripts</a></li><li><a href="this-and-root.html">_this & _root</a></li><li><a href="events.html">Events & listeners</a></li><li><a href="animation-loops.html">Animation loops</a></li><li><a href="patterns.html">Common patterns</a></li><li><a href="performance.html">Performance</a></li></ul><h4>API Reference</h4><ul><li><a href="api-movieclip-timeline.html">MovieClip · timeline</a></li><li><a href="api-movieclip-intro.html">MovieClip · introspect</a></li><li><a href="api-movieclip-events.html">MovieClip · events</a></li><li><a href="api-movieclip-scope.html">MovieClip · scope</a></li><li><a href="api-movieclip-create.html">MovieClip · create*</a></li><li><a href="api-movieclip-cache.html">MovieClip · cacheAsBitmap</a></li><li><a href="api-display-transform.html">DisplayObject · transform</a></li><li><a href="api-display-text.html">DisplayObject · text props</a></li><li><a href="api-display-duplicate.html">DisplayObject · duplicate</a></li><li><a href="api-display-events.html">DisplayObject · events</a></li><li><a href="api-audio.html">audio</a></li><li><a href="api-video.html">video</a></li><li><a href="api-timers.html">Timers</a></li><li><a href="api-loadfont.html">loadFont</a></li><li><a href="api-responsive.html">Responsive export</a></li></ul><h4>Reference</h4><ul><li><a href="shortcuts.html">Keyboard shortcuts</a></li><li><a href="snippets.html">Snippet generators</a></li><li><a href="file-format.html">File format (.nj)</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></nav></aside>
+<main class="content">
+<p class="breadcrumb"><a href="index.html">Docs</a> · UI Guide</p>
+<h1>Anchors (responsive)</h1>
+<p class="lede">The 3×3 anchor picker that makes elements reposition when the stage resizes.</p>
+
+<p>Every transform gets an optional anchor: a pair of enums <em>horizontal × vertical</em> that says which edge or centre the node should stay pinned to when the stage resizes. Undefined anchor = implicit top-left (current behaviour — stays at absolute coords).</p>
+
+<h2>The 3×3 grid</h2>
+<p>Nine cells: <code>top-left</code>, <code>top-center</code>, <code>top-right</code>, <code>middle-left</code>, <code>middle-center</code>, <code>middle-right</code>, <code>bottom-left</code>, <code>bottom-center</code>, <code>bottom-right</code>. Click the cell you want the node to track.</p>
+<p>The × button next to the grid clears the anchor, reverting to free-floating (implicit top-left).</p>
+
+<h2>What it does</h2>
+<p>At authoring time, changing the stage dimensions shifts every anchored node's <code>x</code> / <code>y</code> so the anchored edge (or centre) stays at the same distance from the stage edge.</p>
+<p>At export time, if you enabled <em>responsive</em> export (Canvas Inspector → Export → Responsive), the runtime applies the same shift on every viewport resize. The canvas fills <code>100vw × 100vh</code>; anchored elements track their edges as the window reshapes.</p>
+
+<h2>Common recipes</h2>
+<ul>
+  <li><strong>Centred brand logo</strong> — anchor <code>middle-center</code>. Scales with the stage centre.</li>
+  <li><strong>Bottom-right "back to top" button</strong> — anchor <code>bottom-right</code>. Stays 24 px from both edges.</li>
+  <li><strong>Top banner</strong> — anchor <code>top-center</code>. Slides horizontally with the viewport centre while the top edge holds.</li>
+  <li><strong>Full-bleed background</strong> — anchor <code>top-left</code> (implicit) + authored at stage size. Stays anchored to top-left; won't scale with viewport — for a scaling bg, use a symbol instance with its own anchor + size.</li>
+</ul>
+
+<div class="tip"><strong>Symbols</strong> can anchor too — the instance's own position anchors to the parent stage. Nested-clip children anchor to the viewport (not to their nested stage) in v1. Per-symbol responsive behaviour is a future feature.</div>
+
+<footer class="page-nav"><a href="inspector-transform.html" class="prev"><span class="dir">← Previous</span><span class="title">Transform properties</span></a><a href="inspector-effects.html" class="next"><span class="dir">Next →</span><span class="title">Effects & gradients</span></a></footer>
+</main></div></body></html>

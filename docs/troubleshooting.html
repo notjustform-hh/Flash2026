@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting · Flash2026 Docs</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css">
+</head><body>
+<div class="layout">
+<aside class="sidebar"><a href="index.html" class="brand">Flash2026</a><div class="brand-sub">Documentation</div><nav><h4>Getting Started</h4><ul><li><a href="welcome.html">What is Flash2026?</a></li><li><a href="workspace.html">Workspace tour</a></li><li><a href="first-animation.html">Your first animation</a></li><li><a href="symbols-timeline.html">Symbols & the timeline</a></li><li><a href="publishing.html">Publishing & export</a></li></ul><h4>UI Guide</h4><ul><li><a href="stage.html">Stage & canvas</a></li><li><a href="tools-overview.html">Tools rail</a></li><li><a href="tool-select.html">Select tool</a></li><li><a href="tool-transform.html">Free Transform</a></li><li><a href="tool-shapes.html">Rect & Ellipse</a></li><li><a href="tool-pen.html">Pen tool</a></li><li><a href="tool-pencil.html">Pencil tool</a></li><li><a href="tool-text.html">Text tool</a></li><li><a href="tool-eyedropper.html">Eyedropper</a></li><li><a href="inspector-overview.html">Inspector overview</a></li><li><a href="inspector-transform.html">Transform properties</a></li><li><a href="inspector-anchors.html">Anchors (responsive)</a></li><li><a href="inspector-effects.html">Effects & gradients</a></li><li><a href="inspector-text.html">Text properties</a></li><li><a href="library.html">Library panel</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="grid-snap-onion.html">Grid, snap, onion</a></li></ul><h4>Scripting</h4><ul><li><a href="scripting-overview.html">Overview</a></li><li><a href="js-variables.html">JS primer — vars & types</a></li><li><a href="js-loops.html">Loops & conditionals</a></li><li><a href="js-functions.html">Functions & closures</a></li><li><a href="frame-scripts.html">Frame scripts</a></li><li><a href="this-and-root.html">_this & _root</a></li><li><a href="events.html">Events & listeners</a></li><li><a href="animation-loops.html">Animation loops</a></li><li><a href="patterns.html">Common patterns</a></li><li><a href="performance.html">Performance</a></li></ul><h4>API Reference</h4><ul><li><a href="api-movieclip-timeline.html">MovieClip · timeline</a></li><li><a href="api-movieclip-intro.html">MovieClip · introspect</a></li><li><a href="api-movieclip-events.html">MovieClip · events</a></li><li><a href="api-movieclip-scope.html">MovieClip · scope</a></li><li><a href="api-movieclip-create.html">MovieClip · create*</a></li><li><a href="api-movieclip-cache.html">MovieClip · cacheAsBitmap</a></li><li><a href="api-display-transform.html">DisplayObject · transform</a></li><li><a href="api-display-text.html">DisplayObject · text props</a></li><li><a href="api-display-duplicate.html">DisplayObject · duplicate</a></li><li><a href="api-display-events.html">DisplayObject · events</a></li><li><a href="api-audio.html">audio</a></li><li><a href="api-video.html">video</a></li><li><a href="api-timers.html">Timers</a></li><li><a href="api-loadfont.html">loadFont</a></li><li><a href="api-responsive.html">Responsive export</a></li></ul><h4>Reference</h4><ul><li><a href="shortcuts.html">Keyboard shortcuts</a></li><li><a href="snippets.html">Snippet generators</a></li><li><a href="file-format.html">File format (.nj)</a></li><li><a href="troubleshooting.html" class="current">Troubleshooting</a></li></ul></nav></aside>
+<main class="content">
+<p class="breadcrumb"><a href="index.html">Docs</a> · Reference</p>
+<h1>Troubleshooting</h1>
+<p class="lede">Common problems and how to unstick yourself.</p>
+
+
+<h2>Play button requires multiple clicks</h2>
+<p>Known issue. The playhead "wants to move but gets reset after a fraction of a frame" — symptom of a race between the rAF loop and our script-frame-crossing trigger. If you hit it, try: refresh the page, then press Play exactly once. Reported as an <em>Inbox</em> item in the backlog.</p>
+
+<h2>My symbol is on the stage but nothing renders</h2>
+<p>Most common cause: the symbol's first keyframe has no nodes, and you're looking at the instance on its frame 1. Enter the symbol (Library → Enter ↵) and draw something on frame 1. Come back to the parent timeline; the instance should render.</p>
+
+<h2>Scripts never fire</h2>
+<ul>
+  <li>Is the playhead actually crossing the script's frame? Check with <code>console.log('fired', _this.currentFrame)</code>.</li>
+  <li>Is the script on the active layer? Scripts on invisible layers still fire; locked layers don't.</li>
+  <li>Are you using <code>_this.onEnterFrame = fn</code>? That's AS2. Use <code>_this.on('enterFrame', fn)</code>.</li>
+</ul>
+
+<h2>"X is not defined" in a script</h2>
+<p>You probably wrote <code>self.foo</code> or <code>this.foo</code> where you meant <code>_this.foo</code>. Inside <code>function () { ... }</code>, plain <code>this</code> is either undefined or the global object, never the MovieClip.</p>
+
+<h2>cacheAsBitmap(true) makes things disappear</h2>
+<p>You probably cached a clip that was empty at call time, or cached before children had loaded (bitmap textures load asynchronously). Fix: wait a few frames, or call <code>_this.redraw()</code> after the content settles.</p>
+
+<h2>Font doesn't show up</h2>
+<ul>
+  <li>Google Fonts families: make sure the name exactly matches Google's (e.g. "Space Grotesk", not "SpaceGrotesk").</li>
+  <li>Custom URLs: use <code>loadFont(family, url, descriptors?)</code> on frame 1 before any text that uses it renders. Then set the <code>fontFamily</code> Inspector field to the same name.</li>
+  <li>Variable fonts need a range descriptor: <code>{ weight: '100 900' }</code>.</li>
+</ul>
+
+<h2>Published file is huge</h2>
+<p>Bitmap and audio assets are inlined as base64, which inflates size ~33%. A 2 MB PNG becomes 2.7 MB of HTML. For a 50 MB project, expect 65 MB out. Future work will move assets to a sidecar folder; for now, shrink your source images (a 500 KB JPG that looks identical to a 2 MB PNG will save you 3 MB of output).</p>
+
+<h2>Still stuck</h2>
+<p>File an issue with: a minimal <code>.nj</code> that reproduces the bug, a one-line description, and what you expected. The DevTools console panel should have runtime logs prefixed with <code>[flash2026]</code>.</p>
+
+<footer class="page-nav"><a href="file-format.html" class="prev"><span class="dir">← Previous</span><span class="title">File format (.nj)</span></a></footer>
+</main></div></body></html>

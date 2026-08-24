@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flash2026 Documentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a href="index.html" class="brand">Flash2026</a>
+      <div class="brand-sub">Documentation</div>
+      <nav>
+        <h4>Getting Started</h4>
+        <ul>
+          <li><a href="welcome.html">What is Flash2026?</a></li>
+          <li><a href="workspace.html">Workspace tour</a></li>
+          <li><a href="first-animation.html">Your first animation</a></li>
+          <li><a href="symbols-timeline.html">Symbols &amp; the timeline</a></li>
+          <li><a href="publishing.html">Publishing &amp; export</a></li>
+        </ul>
+
+        <h4>UI Guide</h4>
+        <ul>
+          <li><a href="stage.html">Stage &amp; canvas</a></li>
+          <li><a href="tools-overview.html">Tools rail</a></li>
+          <li><a href="tool-select.html">Select tool</a></li>
+          <li><a href="tool-transform.html">Free Transform</a></li>
+          <li><a href="tool-shapes.html">Rect &amp; Ellipse</a></li>
+          <li><a href="tool-pen.html">Pen tool</a></li>
+          <li><a href="tool-pencil.html">Pencil tool</a></li>
+          <li><a href="tool-text.html">Text tool</a></li>
+          <li><a href="tool-eyedropper.html">Eyedropper</a></li>
+          <li><a href="inspector-overview.html">Inspector overview</a></li>
+          <li><a href="inspector-transform.html">Transform properties</a></li>
+          <li><a href="inspector-anchors.html">Anchors (responsive)</a></li>
+          <li><a href="inspector-effects.html">Effects &amp; gradients</a></li>
+          <li><a href="inspector-text.html">Text properties</a></li>
+          <li><a href="library.html">Library panel</a></li>
+          <li><a href="timeline.html">Timeline</a></li>
+          <li><a href="grid-snap-onion.html">Grid, snap, onion</a></li>
+        </ul>
+
+        <h4>Scripting</h4>
+        <ul>
+          <li><a href="scripting-overview.html">Overview</a></li>
+          <li><a href="js-variables.html">JS primer — vars &amp; types</a></li>
+          <li><a href="js-loops.html">Loops &amp; conditionals</a></li>
+          <li><a href="js-functions.html">Functions &amp; closures</a></li>
+          <li><a href="frame-scripts.html">Frame scripts</a></li>
+          <li><a href="this-and-root.html">_this &amp; _root</a></li>
+          <li><a href="events.html">Events &amp; listeners</a></li>
+          <li><a href="animation-loops.html">Animation loops</a></li>
+          <li><a href="patterns.html">Common patterns</a></li>
+          <li><a href="performance.html">Performance</a></li>
+        </ul>
+
+        <h4>API Reference</h4>
+        <ul>
+          <li><a href="api-movieclip-timeline.html">MovieClip · timeline</a></li>
+          <li><a href="api-movieclip-intro.html">MovieClip · introspect</a></li>
+          <li><a href="api-movieclip-events.html">MovieClip · events</a></li>
+          <li><a href="api-movieclip-scope.html">MovieClip · scope</a></li>
+          <li><a href="api-movieclip-create.html">MovieClip · create*</a></li>
+          <li><a href="api-movieclip-cache.html">MovieClip · cacheAsBitmap</a></li>
+          <li><a href="api-display-transform.html">DisplayObject · transform</a></li>
+          <li><a href="api-display-text.html">DisplayObject · text props</a></li>
+          <li><a href="api-display-duplicate.html">DisplayObject · duplicate</a></li>
+          <li><a href="api-display-events.html">DisplayObject · events</a></li>
+          <li><a href="api-audio.html">audio</a></li>
+          <li><a href="api-video.html">video</a></li>
+          <li><a href="api-timers.html">Timers</a></li>
+          <li><a href="api-loadfont.html">loadFont</a></li>
+          <li><a href="api-responsive.html">Responsive export</a></li>
+        </ul>
+
+        <h4>Reference</h4>
+        <ul>
+          <li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+          <li><a href="snippets.html">Snippet generators</a></li>
+          <li><a href="file-format.html">File format (.nj)</a></li>
+          <li><a href="troubleshooting.html">Troubleshooting</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <p class="breadcrumb">Documentation</p>
+      <h1>Flash2026</h1>
+      <p class="lede">A browser-based vector-animation tool inspired by Adobe Flash, rebuilt for 2026.
+        Timeline + keyframes, symbols, tweens, JavaScript frame scripts — and a one-click export to
+        a single self-contained HTML file.</p>
+
+      <h2>Start here</h2>
+      <div class="card-grid">
+        <a href="welcome.html" class="card">
+          <div class="card-icon">★</div>
+          <h3>What is Flash2026?</h3>
+          <p>The 30-second overview. Who it's for, what it's not, how it compares.</p>
+        </a>
+        <a href="workspace.html" class="card">
+          <div class="card-icon">◫</div>
+          <h3>Workspace tour</h3>
+          <p>Stage, tools, library, inspector, timeline — where everything lives.</p>
+        </a>
+        <a href="first-animation.html" class="card">
+          <div class="card-icon">▶</div>
+          <h3>Your first animation</h3>
+          <p>Draw, keyframe, tween, play. Six steps, about five minutes.</p>
+        </a>
+        <a href="scripting-overview.html" class="card">
+          <div class="card-icon">{}</div>
+          <h3>Scripting</h3>
+          <p>Frame scripts, events, the Flash-style <code>_this</code> /
+             <code>_root</code> globals.</p>
+        </a>
+        <a href="publishing.html" class="card">
+          <div class="card-icon">↗</div>
+          <h3>Publishing</h3>
+          <p>Single-file HTML output. Fixed or responsive. No build step.</p>
+        </a>
+        <a href="shortcuts.html" class="card">
+          <div class="card-icon">⌘</div>
+          <h3>Keyboard shortcuts</h3>
+          <p>The full muscle-memory cheat-sheet.</p>
+        </a>
+      </div>
+
+      <h2>API at a glance</h2>
+      <p>Jump to a function you already know the name of.</p>
+      <div class="card-grid">
+        <a href="api-movieclip-timeline.html" class="card">
+          <h3><code>_this.gotoAndPlay()</code></h3>
+          <p>Timeline control: <code>stop()</code>, <code>play()</code>,
+             <code>gotoAndPlay(n)</code>, <code>gotoAndStop(n)</code>.</p>
+        </a>
+        <a href="api-movieclip-create.html" class="card">
+          <h3><code>_this.createRect()</code></h3>
+          <p>Spawn shapes from script — <code>createRect</code>,
+             <code>createEllipse</code>, <code>createLine</code>,
+             <code>createPath</code>, <code>createText</code>.</p>
+        </a>
+        <a href="api-display-duplicate.html" class="card">
+          <h3><code>node.duplicate()</code></h3>
+          <p>Runtime clones of authored nodes. Transient — wiped on reset.</p>
+        </a>
+        <a href="api-display-events.html" class="card">
+          <h3><code>node.on('click', …)</code></h3>
+          <p>Pointer events: <code>click</code>, <code>pointerdown</code>,
+             <code>pointerup</code>, <code>pointerover</code>, <code>pointerout</code>.</p>
+        </a>
+        <a href="api-movieclip-cache.html" class="card">
+          <h3><code>_this.cacheAsBitmap()</code></h3>
+          <p>Freeze a clip's render into a texture — essential for heavy clone counts.</p>
+        </a>
+        <a href="api-responsive.html" class="card">
+          <h3>Responsive export</h3>
+          <p>Anchor elements to edges and corners; scene fills the viewport on resize.</p>
+        </a>
+      </div>
+
+      <h2>Conventions used in these docs</h2>
+      <table>
+        <thead>
+          <tr><th>You'll see</th><th>Means</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>_this</code> / <code>_root</code></td><td>Flash-style script globals. The current MovieClip and the main timeline.</td></tr>
+          <tr><td><kbd>⌘</kbd><kbd>S</kbd></td><td>A keyboard shortcut. Use Ctrl on Windows/Linux where ⌘ appears.</td></tr>
+          <tr><td><em>Inspector → Canvas → Duration</em></td><td>Navigate in the UI: find the <em>Canvas</em> section, then the <em>Duration</em> row.</td></tr>
+          <tr><td class="note">Note callouts</td><td>Worth knowing — not required for the feature to work.</td></tr>
+          <tr><td>Blue tint <span style="color: var(--accent-dk)">•</span></td><td>The tool's accent colour — wherever selection, focus, or emphasis shows up in-app, it's this blue.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="note">
+        <strong>Version:</strong> These docs match the Flash2026 build dated 2026-04-20.
+        Features listed here may move or change as we iterate — the authoring tool is the source
+        of truth; the docs follow.
+      </div>
+
+      <footer class="page-nav">
+        <a href="welcome.html" class="next">
+          <span class="dir">Next →</span>
+          <span class="title">What is Flash2026?</span>
+        </a>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

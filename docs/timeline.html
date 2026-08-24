@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeline · Flash2026 Docs</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css">
+</head><body>
+<div class="layout">
+<aside class="sidebar"><a href="index.html" class="brand">Flash2026</a><div class="brand-sub">Documentation</div><nav><h4>Getting Started</h4><ul><li><a href="welcome.html">What is Flash2026?</a></li><li><a href="workspace.html">Workspace tour</a></li><li><a href="first-animation.html">Your first animation</a></li><li><a href="symbols-timeline.html">Symbols & the timeline</a></li><li><a href="publishing.html">Publishing & export</a></li></ul><h4>UI Guide</h4><ul><li><a href="stage.html">Stage & canvas</a></li><li><a href="tools-overview.html">Tools rail</a></li><li><a href="tool-select.html">Select tool</a></li><li><a href="tool-transform.html">Free Transform</a></li><li><a href="tool-shapes.html">Rect & Ellipse</a></li><li><a href="tool-pen.html">Pen tool</a></li><li><a href="tool-pencil.html">Pencil tool</a></li><li><a href="tool-text.html">Text tool</a></li><li><a href="tool-eyedropper.html">Eyedropper</a></li><li><a href="inspector-overview.html">Inspector overview</a></li><li><a href="inspector-transform.html">Transform properties</a></li><li><a href="inspector-anchors.html">Anchors (responsive)</a></li><li><a href="inspector-effects.html">Effects & gradients</a></li><li><a href="inspector-text.html">Text properties</a></li><li><a href="library.html">Library panel</a></li><li><a href="timeline.html" class="current">Timeline</a></li><li><a href="grid-snap-onion.html">Grid, snap, onion</a></li></ul><h4>Scripting</h4><ul><li><a href="scripting-overview.html">Overview</a></li><li><a href="js-variables.html">JS primer — vars & types</a></li><li><a href="js-loops.html">Loops & conditionals</a></li><li><a href="js-functions.html">Functions & closures</a></li><li><a href="frame-scripts.html">Frame scripts</a></li><li><a href="this-and-root.html">_this & _root</a></li><li><a href="events.html">Events & listeners</a></li><li><a href="animation-loops.html">Animation loops</a></li><li><a href="patterns.html">Common patterns</a></li><li><a href="performance.html">Performance</a></li></ul><h4>API Reference</h4><ul><li><a href="api-movieclip-timeline.html">MovieClip · timeline</a></li><li><a href="api-movieclip-intro.html">MovieClip · introspect</a></li><li><a href="api-movieclip-events.html">MovieClip · events</a></li><li><a href="api-movieclip-scope.html">MovieClip · scope</a></li><li><a href="api-movieclip-create.html">MovieClip · create*</a></li><li><a href="api-movieclip-cache.html">MovieClip · cacheAsBitmap</a></li><li><a href="api-display-transform.html">DisplayObject · transform</a></li><li><a href="api-display-text.html">DisplayObject · text props</a></li><li><a href="api-display-duplicate.html">DisplayObject · duplicate</a></li><li><a href="api-display-events.html">DisplayObject · events</a></li><li><a href="api-audio.html">audio</a></li><li><a href="api-video.html">video</a></li><li><a href="api-timers.html">Timers</a></li><li><a href="api-loadfont.html">loadFont</a></li><li><a href="api-responsive.html">Responsive export</a></li></ul><h4>Reference</h4><ul><li><a href="shortcuts.html">Keyboard shortcuts</a></li><li><a href="snippets.html">Snippet generators</a></li><li><a href="file-format.html">File format (.nj)</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></nav></aside>
+<main class="content">
+<p class="breadcrumb"><a href="index.html">Docs</a> · UI Guide</p>
+<h1>Timeline</h1>
+<p class="lede">The timeline panel. Layers, keyframes, tweens, scripts, audio.</p>
+
+<p>The timeline occupies the bottom strip. The header is the frame ruler; the body is the layer rows; the action bar at the very bottom has insert controls.</p>
+
+<h2>Layer rows</h2>
+<p>Each row represents one layer of the current symbol. Icons per row (left to right):</p>
+<ul>
+  <li>Eye — visibility (doesn't affect export, only authoring).</li>
+  <li>Lock — prevents selection / drag; shapes can't be modified while locked.</li>
+  <li>Mask toggle — hollow circle for masked, filled for mask.</li>
+  <li>Name — double-click to rename.</li>
+</ul>
+<p>Drag a layer row vertically to reorder. Top row renders on top. The currently-selected layer has a mint accent left bar.</p>
+
+<h2>Spans on a row</h2>
+<p>Each frame cell holds at most one span:</p>
+<ul>
+  <li><strong>●</strong> — filled dot: keyframe with nodes.</li>
+  <li><strong>○</strong> — hollow dot: blank keyframe.</li>
+  <li><strong>←→</strong> — tween span: mint-tinted bar between two keyframes.</li>
+  <li><strong>&lt;/&gt;</strong> — script span. Double-click to open the code editor.</li>
+  <li><strong>♪</strong> — audio span.</li>
+</ul>
+
+<h2>Action bar</h2>
+<p>Buttons at the bottom, left-to-right:</p>
+<ol>
+  <li>+ / trash — add a new layer / delete the current one.</li>
+  <li>Keyframe — insert a keyframe at the current frame (copies nodes from the previous keyframe).</li>
+  <li>Blank — insert a blank keyframe (no nodes).</li>
+  <li>Tween → — toggle a tween between the current and next keyframe.</li>
+  <li>+ Script — drop a script span on the current layer + frame.</li>
+  <li>+ Audio — drop an audio span.</li>
+</ol>
+
+<h2>Keyboard</h2>
+<ul>
+  <li><kbd>F5</kbd> — extend the current keyframe by one frame.</li>
+  <li><kbd>F6</kbd> — insert a keyframe (clone).</li>
+  <li><kbd>F7</kbd> — insert a blank keyframe.</li>
+  <li><kbd>F8</kbd> — convert selection to a new symbol.</li>
+  <li><kbd>F9</kbd> — toggle a script span on the current frame.</li>
+  <li><kbd>Space</kbd> — play / stop.</li>
+</ul>
+
+<footer class="page-nav"><a href="library.html" class="prev"><span class="dir">← Previous</span><span class="title">Library panel</span></a><a href="grid-snap-onion.html" class="next"><span class="dir">Next →</span><span class="title">Grid, snap, onion</span></a></footer>
+</main></div></body></html>

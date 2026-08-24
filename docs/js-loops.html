@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loops & conditionals · Flash2026 Docs</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css">
+</head><body>
+<div class="layout">
+<aside class="sidebar"><a href="index.html" class="brand">Flash2026</a><div class="brand-sub">Documentation</div><nav><h4>Getting Started</h4><ul><li><a href="welcome.html">What is Flash2026?</a></li><li><a href="workspace.html">Workspace tour</a></li><li><a href="first-animation.html">Your first animation</a></li><li><a href="symbols-timeline.html">Symbols & the timeline</a></li><li><a href="publishing.html">Publishing & export</a></li></ul><h4>UI Guide</h4><ul><li><a href="stage.html">Stage & canvas</a></li><li><a href="tools-overview.html">Tools rail</a></li><li><a href="tool-select.html">Select tool</a></li><li><a href="tool-transform.html">Free Transform</a></li><li><a href="tool-shapes.html">Rect & Ellipse</a></li><li><a href="tool-pen.html">Pen tool</a></li><li><a href="tool-pencil.html">Pencil tool</a></li><li><a href="tool-text.html">Text tool</a></li><li><a href="tool-eyedropper.html">Eyedropper</a></li><li><a href="inspector-overview.html">Inspector overview</a></li><li><a href="inspector-transform.html">Transform properties</a></li><li><a href="inspector-anchors.html">Anchors (responsive)</a></li><li><a href="inspector-effects.html">Effects & gradients</a></li><li><a href="inspector-text.html">Text properties</a></li><li><a href="library.html">Library panel</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="grid-snap-onion.html">Grid, snap, onion</a></li></ul><h4>Scripting</h4><ul><li><a href="scripting-overview.html">Overview</a></li><li><a href="js-variables.html">JS primer — vars & types</a></li><li><a href="js-loops.html" class="current">Loops & conditionals</a></li><li><a href="js-functions.html">Functions & closures</a></li><li><a href="frame-scripts.html">Frame scripts</a></li><li><a href="this-and-root.html">_this & _root</a></li><li><a href="events.html">Events & listeners</a></li><li><a href="animation-loops.html">Animation loops</a></li><li><a href="patterns.html">Common patterns</a></li><li><a href="performance.html">Performance</a></li></ul><h4>API Reference</h4><ul><li><a href="api-movieclip-timeline.html">MovieClip · timeline</a></li><li><a href="api-movieclip-intro.html">MovieClip · introspect</a></li><li><a href="api-movieclip-events.html">MovieClip · events</a></li><li><a href="api-movieclip-scope.html">MovieClip · scope</a></li><li><a href="api-movieclip-create.html">MovieClip · create*</a></li><li><a href="api-movieclip-cache.html">MovieClip · cacheAsBitmap</a></li><li><a href="api-display-transform.html">DisplayObject · transform</a></li><li><a href="api-display-text.html">DisplayObject · text props</a></li><li><a href="api-display-duplicate.html">DisplayObject · duplicate</a></li><li><a href="api-display-events.html">DisplayObject · events</a></li><li><a href="api-audio.html">audio</a></li><li><a href="api-video.html">video</a></li><li><a href="api-timers.html">Timers</a></li><li><a href="api-loadfont.html">loadFont</a></li><li><a href="api-responsive.html">Responsive export</a></li></ul><h4>Reference</h4><ul><li><a href="shortcuts.html">Keyboard shortcuts</a></li><li><a href="snippets.html">Snippet generators</a></li><li><a href="file-format.html">File format (.nj)</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></nav></aside>
+<main class="content">
+<p class="breadcrumb"><a href="index.html">Docs</a> · Scripting</p>
+<h1>Loops & conditionals</h1>
+<p class="lede">For loops, while loops, forEach, if / else — the control flow you'll need every day.</p>
+
+
+<h2>The classic for loop</h2>
+<p>The workhorse. Runs a counter from a start value to an end value.</p>
+<pre><code>for (var i = 0; i &lt; 10; i++) {
+  console.log(i);   // 0, 1, 2, … 9
+}</code></pre>
+
+<h2>Nested loops</h2>
+<p>For 2D grids:</p>
+<pre><code>for (var r = 0; r &lt; 10; r++) {
+  for (var c = 0; c &lt; 10; c++) {
+    // 100 iterations total
+    _this.createRect({ x: c * 20, y: r * 20, width: 18, height: 18 });
+  }
+}</code></pre>
+
+<h2>forEach on arrays</h2>
+<pre><code>var items = ['home', 'about', 'work'];
+items.forEach(function (item, i) {
+  console.log(i, item);
+});</code></pre>
+
+<h2>If / else</h2>
+<pre><code>if (x &gt; 100) {
+  console.log('big');
+} else if (x &gt; 50) {
+  console.log('medium');
+} else {
+  console.log('small');
+}</code></pre>
+
+<h2>Boolean operators</h2>
+<ul>
+  <li><code>&amp;&amp;</code> — AND. Both must be true.</li>
+  <li><code>||</code> — OR. Either one is enough.</li>
+  <li><code>!</code> — NOT. Flips true/false.</li>
+</ul>
+<pre><code>if (x &gt; 0 &amp;&amp; x &lt; 100) { /* in range */ }
+if (!ready) { /* not ready yet */ }
+var label = name || 'Untitled';  // default when null/undefined/empty</code></pre>
+
+<h2>The ternary shortcut</h2>
+<pre><code>var status = (score &gt;= 50) ? 'pass' : 'fail';</code></pre>
+
+<div class="warn"><strong>Infinite loops lock the browser.</strong> <code>while (true) { … }</code> without a break will freeze the tab. In frame scripts, use <code>setInterval</code> or <code>enterFrame</code> for repeating work — they give control back to the engine.</div>
+
+<footer class="page-nav"><a href="js-variables.html" class="prev"><span class="dir">← Previous</span><span class="title">JS primer — vars & types</span></a><a href="js-functions.html" class="next"><span class="dir">Next →</span><span class="title">Functions & closures</span></a></footer>
+</main></div></body></html>
