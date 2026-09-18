@@ -36,7 +36,7 @@ npm run dist           # → dist-electron/Flash2026-*.dmg
 ```
 electron/
   main.js              Electron main process (window, menus, file IPC)
-  preload.js           Context-isolated bridge → window.flash2026
+  preload.cjs          Context-isolated bridge → window.flash2026
 src/
   App.tsx              Top-level layout
   main.tsx             React mount
