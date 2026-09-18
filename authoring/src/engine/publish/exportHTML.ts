@@ -18,7 +18,12 @@ const PIXI_FILTERS_CDN = 'https://cdn.jsdelivr.net/npm/pixi-filters@6.1.1/dist/b
  */
 export function exportToHTML(doc: Document): string {
   const title = escapeHtml(doc.name || 'Untitled')
+  // Escape so text like "</script>" or "<!--" inside the document can't
+  // break out of the inline <script> block it is embedded in.
   const docJson = JSON.stringify(doc)
+    .replace(/</g, '\\u003c')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029')
   const bg = escapeAttr(doc.stage.background || '#000000')
 
   // Collect the distinct fontFamily values used in the doc so we can

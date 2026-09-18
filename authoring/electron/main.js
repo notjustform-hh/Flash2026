@@ -29,6 +29,34 @@ if (process.platform === 'darwin') {
 
 let mainWindow
 
+// Paths the user picked in a native Open/Save dialog. The renderer runs
+// project frame scripts (new Function), so it must never be able to name
+// an arbitrary file path for the main process to write to.
+const approvedProjectPaths = new Set()
+
+function isAllowedExternalUrl(url) {
+  try {
+    const { protocol } = new URL(url)
+    return protocol === 'https:' || protocol === 'http:' || protocol === 'mailto:'
+  } catch { return false }
+}
+
+/** Reduce a renderer-supplied name to a single safe path segment. */
+function safeSegment(name, fallback) {
+  const cleaned = String(name ?? '')
+    .replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_')
+    .replace(/^\.+/, '')
+    .trim()
+    .slice(0, 120)
+  return cleaned || fallback
+}
+
+/** True if `target` resolves to a location inside `root`. */
+function isInside(root, target) {
+  const rel = path.relative(root, target)
+  return rel !== '' && !rel.startsWith('..') && !path.isAbsolute(rel)
+}
+
 async function createWindow() {
   mainWindow = new BrowserWindow({
     width: 1400,
@@ -73,8 +101,16 @@ async function createWindow() {
   mainWindow.on('closed', () => { mainWindow = null })
 
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
-    shell.openExternal(url)
+    if (isAllowedExternalUrl(url)) shell.openExternal(url)
     return { action: 'deny' }
+  })
+
+  // Never let the editor window itself navigate away from the app.
+  mainWindow.webContents.on('will-navigate', (event, url) => {
+    const current = mainWindow.webContents.getURL()
+    if (url === current) return
+    event.preventDefault()
+    if (isAllowedExternalUrl(url)) shell.openExternal(url)
   })
 
   createMenu()
@@ -123,6 +159,7 @@ function createMenu() {
               filters: [{ name: 'Flash2026 Project', extensions: ['nj'] }],
             })
             if (!result.canceled && result.filePaths[0]) {
+              approvedProjectPaths.add(result.filePaths[0])
               const buf = fs.readFileSync(result.filePaths[0])
               mainWindow?.webContents.send('menu-open-project', {
                 path: result.filePaths[0],
@@ -182,7 +219,7 @@ function createMenu() {
       submenu: [
         { role: 'reload' },
         { role: 'forceReload' },
-        { role: 'toggleDevTools' },
+        ...(isDev || !app.isPackaged ? [{ role: 'toggleDevTools' }] : []),
         { type: 'separator' },
         { role: 'resetZoom' },
         { role: 'zoomIn' },
@@ -207,18 +244,28 @@ function createMenu() {
 
 // ─── Project file IPC ────────────────────────────────────────────
 
-ipcMain.handle('save-project-as', async (event, { suggestedName, buffer }) => {
+async function saveProjectViaDialog(suggestedName, buffer) {
   const result = await dialog.showSaveDialog(mainWindow, {
-    defaultPath: `${suggestedName || 'Untitled'}.nj`,
+    defaultPath: `${safeSegment(suggestedName, 'Untitled')}.nj`,
     filters: [{ name: 'Flash2026 Project', extensions: ['nj'] }],
   })
   if (result.canceled || !result.filePath) return { saved: false }
+  approvedProjectPaths.add(result.filePath)
   fs.writeFileSync(result.filePath, Buffer.from(buffer))
   return { saved: true, path: result.filePath }
+}
+
+ipcMain.handle('save-project-as', async (event, { suggestedName, buffer }) => {
+  return saveProjectViaDialog(suggestedName, buffer)
 })
 
 ipcMain.handle('save-project', async (event, { path: filePath, buffer }) => {
   if (!filePath) return { saved: false, reason: 'no-path' }
+  // Only overwrite a file the user opened or saved through a native
+  // dialog this session. Anything else falls back to Save As.
+  if (!approvedProjectPaths.has(filePath)) {
+    return saveProjectViaDialog(path.basename(filePath, '.nj'), buffer)
+  }
   fs.writeFileSync(filePath, Buffer.from(buffer))
   return { saved: true, path: filePath }
 })
@@ -231,10 +278,14 @@ ipcMain.handle('publish-project', async (event, { suggestedName, files }) => {
   })
   if (result.canceled || !result.filePaths[0]) return { published: false }
 
-  const outDir = path.join(result.filePaths[0], suggestedName || 'published')
+  const outDir = path.join(result.filePaths[0], safeSegment(suggestedName, 'published'))
   fs.mkdirSync(outDir, { recursive: true })
   for (const f of files) {
-    const dest = path.join(outDir, f.name)
+    const dest = path.resolve(outDir, String(f?.name ?? ''))
+    if (!isInside(outDir, dest)) {
+      console.warn('[flash2026] publish: refusing path outside output folder:', f?.name)
+      continue
+    }
     fs.mkdirSync(path.dirname(dest), { recursive: true })
     fs.writeFileSync(dest, Buffer.from(f.buffer))
   }
